@@ -1,0 +1,27 @@
+# MGV Commerce — domain-root install.
+# Use this when the domain document root is the unzipped project folder,
+# such as public_html. Public files are served from public/. Private
+# application folders stay unreachable.
+
+DirectoryIndex index.php
+
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+
+    RewriteRule ^(?:app|bootstrap|config|database|docs|extensions|node_modules|resources|routes|scripts|tests|themes|vendor)(?:/|$) - [F,L]
+    RewriteRule ^storage/(?:app|framework|logs)(?:/|$) - [F,L]
+    RewriteRule ^(?:\.env(?:\..*)?|\.gitignore|artisan|composer\.(?:json|lock)|package(?:-lock)?\.json|phpunit\.xml|router\.php|vite\.config\.js|VERSION|.*\.md)$ - [F,L]
+
+    RewriteCond %{DOCUMENT_ROOT}/public/$1 -f
+    RewriteRule ^(.*)$ public/$1 [L]
+
+    RewriteCond %{REQUEST_FILENAME} !-f
+    RewriteCond %{REQUEST_FILENAME} !-d
+    RewriteRule ^ index.php [L]
+</IfModule>
+
+<IfModule mod_authz_core.c>
+    <FilesMatch "^(\.env.*|artisan|composer\.(json|lock)|package(-lock)?\.json|phpunit\.xml)$">
+        Require all denied
+    </FilesMatch>
+</IfModule>
