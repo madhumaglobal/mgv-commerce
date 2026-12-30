@@ -82,6 +82,11 @@ class InstallerFlowTest extends TestCase
             'debug' => '0',
         ])->assertRedirect(route('install.complete'));
 
+        $this->assertMatchesRegularExpression(
+            '/^SESSION_SECURE_COOKIE=false$/m',
+            (string) file_get_contents($this->testingEnvPath),
+        );
+
         $this->post('/install/complete')
             ->assertRedirect('/');
 

@@ -1,0 +1,1 @@
+import"./storefront-k-DF0XkO.js";document.addEventListener(`DOMContentLoaded`,()=>{let e=document.querySelector(`[data-nav-toggle]`),t=document.querySelector(`[data-nav-panel]`);e?.addEventListener(`click`,()=>{t?.classList.toggle(`hidden`)})});
