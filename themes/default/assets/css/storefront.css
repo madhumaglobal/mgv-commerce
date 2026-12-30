@@ -1,0 +1,294 @@
+@import 'tailwindcss';
+
+@source '../../../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
+@source '../../../../storage/framework/views/*.php';
+@source '../../views/**/*.blade.php';
+@source '../../components/**/*.blade.php';
+@source '../js/storefront.js';
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+    --font-sans: var(--sf-font-body, 'Inter', ui-sans-serif, system-ui, sans-serif);
+    --font-display: var(--sf-font-heading, var(--font-sans));
+    --color-sf-ink: #0b1b33;
+    --color-sf-line: #e2e8f2;
+    --color-sf-canvas: #ffffff;
+    --color-sf-panel: #ffffff;
+    --color-sf-accent: #0068d6;
+    --color-sf-on-accent: #ffffff;
+    --color-sf-warm: #00286e;
+    --color-sf-on-warm: #ffffff;
+    --color-sf-header: #ffffff;
+    --color-sf-header-ink: #0b1b33;
+    --color-sf-footer: #041c3a;
+    --color-sf-footer-ink: #c5d3ea;
+    --color-sf-muted: color-mix(in oklab, var(--color-sf-ink) 64%, var(--color-sf-canvas));
+    --color-sf-subtle: color-mix(in oklab, var(--color-sf-ink) 5%, var(--color-sf-canvas));
+    --color-sf-accent-soft: color-mix(in oklab, var(--color-sf-accent) 11%, var(--color-sf-panel));
+    --color-sf-warm-soft: color-mix(in oklab, var(--color-sf-warm) 12%, var(--color-sf-panel));
+    --color-sf-danger: #b42318;
+    --color-sf-success: #067647;
+    --color-sf-warning: #93370d;
+    --radius-sf: var(--sf-radius, 8px);
+    --radius-sf-lg: calc(var(--sf-radius, 8px) * 1.5);
+    --radius-sf-sm: calc(var(--sf-radius, 8px) * 0.6);
+}
+
+:root.dark {
+    --color-sf-danger: #fda29b;
+    --color-sf-success: #75e0a7;
+    --color-sf-warning: #fec84b;
+}
+
+@layer base {
+    body.storefront-body {
+        @apply bg-sf-canvas text-sf-ink antialiased;
+        font-family: var(--font-sans);
+    }
+
+    body.storefront-body :focus-visible {
+        outline: 2px solid var(--color-sf-accent);
+        outline-offset: 2px;
+    }
+
+    .sf-display {
+        font-family: var(--font-display);
+        letter-spacing: -0.02em;
+    }
+
+    input[type='checkbox'],
+    input[type='radio'] {
+        accent-color: var(--color-sf-accent);
+    }
+
+    [hidden] {
+        display: none !important;
+    }
+}
+
+@layer components {
+    .sf-container {
+        @apply mx-auto w-full px-4 sm:px-6 lg:px-8;
+        max-width: var(--sf-page-width, 80rem);
+    }
+
+    .sf-btn,
+    .sf-btn-primary {
+        @apply inline-flex min-h-11 cursor-pointer items-center justify-center gap-2 rounded-sf border border-transparent bg-sf-accent px-5 py-2.5 text-sm font-semibold text-sf-on-accent transition duration-150 hover:opacity-90 active:scale-[0.99] disabled:cursor-not-allowed disabled:opacity-50;
+    }
+
+    .sf-btn-secondary {
+        @apply inline-flex min-h-11 cursor-pointer items-center justify-center gap-2 rounded-sf border border-sf-line bg-sf-panel px-5 py-2.5 text-sm font-semibold text-sf-ink transition duration-150 hover:border-sf-ink/40 hover:bg-sf-subtle active:scale-[0.99];
+    }
+
+    .sf-icon-btn {
+        @apply relative inline-flex size-10 shrink-0 cursor-pointer items-center justify-center rounded-sf transition hover:bg-current/10;
+    }
+
+    .sf-link {
+        @apply font-medium text-sf-accent underline-offset-4 hover:underline;
+    }
+
+    .sf-input {
+        @apply min-h-11 w-full rounded-sf border border-sf-line bg-sf-panel px-3.5 py-2.5 text-base text-sf-ink outline-none transition placeholder:text-sf-muted/70 focus:border-sf-accent focus:ring-3 focus:ring-sf-accent/15 sm:text-sm;
+    }
+
+    .sf-label {
+        @apply mb-1.5 block text-sm font-medium text-sf-ink;
+    }
+
+    .sf-error {
+        @apply mt-1.5 text-sm text-sf-danger;
+    }
+
+    .sf-card {
+        @apply overflow-hidden rounded-sf-lg border border-sf-line bg-sf-panel;
+    }
+
+    .sf-badge {
+        @apply inline-flex items-center rounded-full bg-sf-accent-soft px-2.5 py-1 text-xs font-medium text-sf-accent;
+    }
+
+    .sf-chip {
+        @apply inline-flex items-center gap-1.5 rounded-full border border-sf-line bg-sf-panel px-3 py-1.5 text-sm text-sf-ink transition hover:border-sf-accent hover:text-sf-accent;
+    }
+
+    .sf-alert {
+        @apply rounded-sf border px-4 py-3 text-sm;
+        border-color: color-mix(in oklab, var(--sf-tone) 30%, transparent);
+        background-color: color-mix(in oklab, var(--sf-tone) 9%, var(--color-sf-panel));
+        color: var(--sf-tone);
+        --sf-tone: var(--color-sf-accent);
+    }
+
+    .sf-alert-success {
+        --sf-tone: var(--color-sf-success);
+    }
+
+    .sf-alert-danger {
+        --sf-tone: var(--color-sf-danger);
+    }
+
+    .sf-alert-warning {
+        --sf-tone: var(--color-sf-warning);
+    }
+
+    .sf-status {
+        @apply inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-xs font-semibold;
+        background-color: color-mix(in oklab, var(--sf-tone) 12%, var(--color-sf-panel));
+        color: var(--sf-tone);
+        --sf-tone: var(--color-sf-muted);
+    }
+
+    .sf-status[data-available='1'],
+    .sf-status-success {
+        --sf-tone: var(--color-sf-success);
+    }
+
+    .sf-status[data-available='0'],
+    .sf-status-danger {
+        --sf-tone: var(--color-sf-danger);
+    }
+
+    .sf-page-title {
+        @apply text-2xl font-semibold text-balance sm:text-3xl;
+        font-family: var(--font-display);
+        letter-spacing: -0.02em;
+    }
+
+    .sf-section-title {
+        @apply text-xl font-semibold sm:text-2xl;
+        font-family: var(--font-display);
+        letter-spacing: -0.02em;
+    }
+
+    .sf-placeholder {
+        @apply flex size-full items-center justify-center bg-sf-subtle text-sf-muted select-none;
+    }
+
+    .sf-product-card {
+        @apply flex h-full flex-col overflow-hidden rounded-sf-lg border border-sf-line bg-sf-panel transition duration-200 hover:border-sf-ink/25;
+    }
+
+    [data-card-style='shadow'] .sf-product-card {
+        @apply shadow-sm hover:-translate-y-0.5 hover:shadow-lg;
+    }
+
+    [data-card-style='borderless'] .sf-product-card {
+        @apply rounded-none border-transparent bg-transparent;
+    }
+
+    [data-card-style='borderless'] .sf-product-media {
+        @apply rounded-sf-lg;
+    }
+
+    [data-card-style='borderless'] .sf-product-body {
+        @apply px-0.5 pb-0;
+    }
+
+    .sf-product-grid {
+        @apply grid grid-cols-2 gap-3 sm:gap-4 md:grid-cols-3 md:gap-5;
+    }
+
+    .sf-prose {
+        @apply max-w-none leading-relaxed text-sf-ink break-words;
+    }
+
+    .sf-prose > * + * {
+        @apply mt-4;
+    }
+
+    .sf-prose :is(h1, h2, h3, h4) {
+        @apply mt-8 font-semibold;
+        font-family: var(--font-display);
+    }
+
+    .sf-prose :is(h1, h2) {
+        @apply text-xl;
+    }
+
+    .sf-prose h3 {
+        @apply text-lg;
+    }
+
+    .sf-prose > :first-child {
+        @apply mt-0;
+    }
+
+    .sf-prose a {
+        @apply text-sf-accent underline underline-offset-2;
+    }
+
+    .sf-prose ul {
+        @apply list-disc pl-6;
+    }
+
+    .sf-prose ol {
+        @apply list-decimal pl-6;
+    }
+
+    .sf-prose blockquote {
+        @apply border-l-2 border-sf-accent pl-4 text-sf-muted;
+    }
+
+    .sf-prose img {
+        @apply h-auto rounded-sf;
+    }
+
+    .sf-prose table {
+        @apply w-full text-sm;
+    }
+
+    .sf-prose :is(td, th) {
+        @apply border border-sf-line px-3 py-2 text-left;
+    }
+
+    dialog.sf-drawer {
+        @apply m-0 h-dvh max-h-none w-[min(22rem,88vw)] max-w-none border-0 bg-sf-panel p-0 text-sf-ink shadow-2xl;
+    }
+
+    dialog.sf-drawer::backdrop,
+    dialog.sf-lightbox::backdrop {
+        background: rgb(0 0 0 / 0.5);
+    }
+
+    dialog.sf-lightbox {
+        @apply m-0 size-full max-h-none max-w-none border-0 bg-black/90 p-0;
+    }
+
+    .sf-stepper input::-webkit-inner-spin-button,
+    .sf-stepper input::-webkit-outer-spin-button {
+        -webkit-appearance: none;
+        margin: 0;
+    }
+
+    .sf-stepper input {
+        -moz-appearance: textfield;
+    }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    html:has(.storefront-body) {
+        scroll-behavior: smooth;
+    }
+
+    dialog.sf-drawer[open] {
+        animation: sf-slide-in 200ms ease-out;
+    }
+
+    @keyframes sf-slide-in {
+        from {
+            transform: translateX(-100%);
+        }
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .storefront-body *,
+    .storefront-body *::before,
+    .storefront-body *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+    }
+}

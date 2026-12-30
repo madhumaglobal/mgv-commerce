@@ -1,0 +1,29 @@
+{
+  "name": "mgv/hello-utility",
+  "description": "Example MGV Commerce utility extension",
+  "type": "mgv-extension",
+  "license": "MIT",
+  "authors": [
+    {
+      "name": "Madhuma Global Ventures Pvt. Ltd."
+    }
+  ],
+  "require": {
+    "php": "^8.3"
+  },
+  "autoload": {
+    "psr-4": {
+      "Mgv\\HelloUtility\\": "src/"
+    }
+  },
+  "extra": {
+    "mgv-extension": {
+      "id": "mgv/hello-utility"
+    },
+    "laravel": {
+      "providers": []
+    }
+  },
+  "minimum-stability": "dev",
+  "prefer-stable": true
+}

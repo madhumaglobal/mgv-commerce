@@ -1,0 +1,20 @@
+{
+  "id": "starter",
+  "name": "Starter",
+  "display_name": "Starter",
+  "version": "1.0.0",
+  "author": "MGV",
+  "description": "Minimal child theme that overrides the home layout and relies on the default theme for other storefront views.",
+  "min_core_version": "1.0.0",
+  "parent": "default",
+  "config": {},
+  "assets": {
+    "vite": true,
+    "css": ["assets/css/storefront.css"],
+    "js": ["assets/js/storefront.js"]
+  },
+  "required_views": [
+    "layouts.storefront",
+    "pages.home"
+  ]
+}

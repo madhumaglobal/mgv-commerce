@@ -1,0 +1,20 @@
+{
+  "id": "mgv/sample-payment",
+  "name": "Sample Payment",
+  "display_name": "Sample Payment (Offline Invoice)",
+  "version": "1.0.0",
+  "type": "payment",
+  "author": "Madhuma Global Ventures Pvt. Ltd.",
+  "description": "Example payment extension that registers an offline invoice gateway for checkout.",
+  "provider": "Mgv\\SamplePayment\\SamplePaymentServiceProvider",
+  "requires": {
+    "mgv": "^1.0",
+    "php": "^8.3",
+    "modules": ["payments", "store"],
+    "extensions": []
+  },
+  "dependencies": [],
+  "config": {
+    "invoice_instructions": "Pay by bank transfer within 14 days. Reference your order number on the payment."
+  }
+}

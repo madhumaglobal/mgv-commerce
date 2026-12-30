@@ -1,0 +1,55 @@
+<?php
+
+namespace App\Providers;
+
+use App\Core\Themes\StoreAppearance;
+use App\Modules\Store\Contracts\StoreSettingsContract;
+use Illuminate\Pagination\Paginator;
+use Illuminate\Support\Facades\View;
+use Illuminate\Support\ServiceProvider;
+use Illuminate\Validation\Rules\Password as PasswordRule;
+
+class AppServiceProvider extends ServiceProvider
+{
+    public function register(): void
+    {
+        //
+    }
+
+    public function boot(): void
+    {
+        Paginator::useTailwind();
+
+        View::composer('errors.layout', function ($view): void {
+            $store = null;
+
+            if ($view->getData()['branded'] ?? false) {
+                try {
+                    $store = app(StoreSettingsContract::class)->current();
+                } catch (\Throwable) {
+                    // Error pages must still render before installation finishes.
+                }
+            }
+
+            $appearance = ($store?->appearance ?? []) ?: StoreAppearance::defaults();
+
+            $logo = $store?->logoPath ? asset('storage/'.$store->logoPath) : null;
+
+            $view->with([
+                'errorStore' => $store?->name ?? config('mgv.store.name', config('app.name')),
+                'errorLogo' => $logo ?? StoreAppearance::defaultLogoUrl($appearance['colors']['light']['background']),
+                'errorDarkLogo' => $logo ?? StoreAppearance::defaultLogoUrl($appearance['colors']['dark']['background']),
+                'errorShowStoreName' => $appearance['show_store_name'],
+                'errorFavicon' => $store?->faviconPath ? asset('storage/'.$store->faviconPath) : asset(config('mgv.store.default_favicon')),
+                'errorMode' => $store ? $appearance['color_mode'] : 'device',
+                'errorCss' => StoreAppearance::css($appearance),
+            ]);
+        });
+
+        PasswordRule::defaults(function () {
+            return PasswordRule::min(12)
+                ->mixedCase()
+                ->numbers();
+        });
+    }
+}

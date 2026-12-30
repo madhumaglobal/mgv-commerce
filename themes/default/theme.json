@@ -1,0 +1,54 @@
+{
+  "id": "default",
+  "name": "MGV Default",
+  "display_name": "MGV Default",
+  "version": "1.0.0",
+  "author": "Madhuma Global Ventures Pvt. Ltd.",
+  "description": "Official storefront theme for MGV Commerce. Presentation only — uses documented storefront interfaces.",
+  "min_core_version": "1.0.0",
+  "parent": null,
+  "config": {
+    "supports_dark_mode": true,
+    "homepage_sections": ["featured", "latest", "categories"],
+    "product_grid_columns": {
+      "mobile": 2,
+      "tablet": 3,
+      "desktop": 4
+    }
+  },
+  "assets": {
+    "vite": true,
+    "css": ["assets/css/storefront.css"],
+    "js": ["assets/js/storefront.js"]
+  },
+  "required_views": [
+    "layouts.storefront",
+    "pages.home",
+    "pages.products.index",
+    "pages.products.show",
+    "pages.categories.index",
+    "pages.categories.show",
+    "pages.brands.index",
+    "pages.brands.show",
+    "pages.cart",
+    "pages.checkout",
+    "pages.checkout-payment",
+    "pages.checkout-payment-result",
+    "pages.checkout-confirmation",
+    "pages.checkout-razorpay",
+    "pages.checkout-stripe",
+    "pages.contact",
+    "pages.content.show",
+    "pages.search",
+    "pages.account.login",
+    "pages.account.register",
+    "pages.account.profile",
+    "pages.account.dashboard",
+    "pages.account.addresses",
+    "pages.account.forgot-password",
+    "pages.account.reset-password",
+    "pages.account.verify-email",
+    "pages.account-orders",
+    "pages.account-order-show"
+  ]
+}

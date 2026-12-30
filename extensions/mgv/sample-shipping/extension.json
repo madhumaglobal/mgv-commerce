@@ -1,0 +1,18 @@
+{
+  "id": "mgv/sample-shipping",
+  "name": "Sample Shipping",
+  "display_name": "Sample Carrier",
+  "version": "1.0.0",
+  "type": "shipping",
+  "author": "Madhuma Global Ventures Pvt. Ltd.",
+  "description": "Example shipping extension that registers a stub carrier provider for fulfillment.",
+  "provider": "Mgv\\SampleShipping\\SampleShippingServiceProvider",
+  "requires": {
+    "mgv": "^1.0",
+    "php": "^8.3",
+    "modules": ["shipping", "store"],
+    "extensions": []
+  },
+  "dependencies": [],
+  "config": {}
+}

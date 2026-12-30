@@ -1,0 +1,23 @@
+@import '../../../default/assets/css/storefront.css';
+
+@source '../../views/**/*.blade.php';
+@source '../../../../resources/views/components/vendor-logo.blade.php';
+
+:root {
+    --sf-font-body: 'Instrument Sans', ui-sans-serif, system-ui, sans-serif;
+    --sf-font-heading: 'Fraunces', ui-serif, Georgia, serif;
+    --sf-radius: 12px;
+    --sf-page-width: 72rem;
+    --color-sf-ink: #14201b;
+    --color-sf-muted: #5b6b63;
+    --color-sf-line: #d7e0da;
+    --color-sf-canvas: #f4f7f5;
+    --color-sf-panel: #ffffff;
+    --color-sf-accent: #0f6b5c;
+    --color-sf-accent-soft: #d8f3ec;
+    --color-sf-warm: #c45c26;
+    --color-sf-danger: #b42318;
+    --color-sf-header-ink: #111827;
+    --color-sf-footer: #f8f9fa;
+    --color-sf-footer-ink: #374151;
+}

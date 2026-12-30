@@ -1,0 +1,25 @@
+{
+  "id": "mgv/hello-utility",
+  "name": "Hello Utility",
+  "display_name": "Hello Utility",
+  "version": "1.0.0",
+  "type": "utility",
+  "author": "Madhuma Global Ventures Pvt. Ltd.",
+  "description": "Example MGV Commerce utility extension demonstrating manifest, migrations, config, and activation lifecycle.",
+  "provider": "Mgv\\HelloUtility\\HelloUtilityServiceProvider",
+  "requires": {
+    "mgv": "^1.0",
+    "php": "^8.3",
+    "modules": ["store"],
+    "extensions": []
+  },
+  "dependencies": [],
+  "config": {
+    "greeting": "Hello from MGV extensions"
+  },
+  "migrations": "database/migrations",
+  "assets": {
+    "css": ["resources/assets/hello.css"],
+    "js": []
+  }
+}

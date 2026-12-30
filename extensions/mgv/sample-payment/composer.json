@@ -1,0 +1,29 @@
+{
+  "name": "mgv/sample-payment",
+  "description": "Sample MGV Commerce offline invoice payment extension",
+  "type": "mgv-extension",
+  "license": "MIT",
+  "authors": [
+    {
+      "name": "Madhuma Global Ventures Pvt. Ltd."
+    }
+  ],
+  "require": {
+    "php": "^8.3"
+  },
+  "autoload": {
+    "psr-4": {
+      "Mgv\\SamplePayment\\": "src/"
+    }
+  },
+  "extra": {
+    "mgv-extension": {
+      "id": "mgv/sample-payment"
+    },
+    "laravel": {
+      "providers": []
+    }
+  },
+  "minimum-stability": "dev",
+  "prefer-stable": true
+}

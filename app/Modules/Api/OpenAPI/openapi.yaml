@@ -1,0 +1,184 @@
+openapi: 3.0.3
+info:
+  title: MGV Commerce API
+  version: 1.0.0
+  description: |
+    Versioned REST API for MGV Commerce (`/api/v1`).
+    Authenticate with `Authorization: Bearer <token>` obtained from `/auth/token` or `/auth/customer/token`.
+    Guest carts use the `X-Cart-Token` header.
+servers:
+  - url: /api/v1
+security:
+  - bearerAuth: []
+components:
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+  schemas:
+    Error:
+      type: object
+      properties:
+        success:
+          type: boolean
+          example: false
+        message:
+          type: string
+        code:
+          type: string
+        errors:
+          type: object
+    TokenResponse:
+      type: object
+      properties:
+        success:
+          type: boolean
+        data:
+          type: object
+          properties:
+            token:
+              type: string
+            token_id:
+              type: string
+            abilities:
+              type: array
+              items:
+                type: string
+            expires_at:
+              type: string
+              format: date-time
+paths:
+  /store:
+    get:
+      summary: Store configuration (public)
+      security: []
+      responses:
+        '200':
+          description: Public store settings
+  /products:
+    get:
+      summary: List published products
+      security: []
+      parameters:
+        - in: query
+          name: q
+          schema: { type: string }
+        - in: query
+          name: category
+          schema: { type: string }
+        - in: query
+          name: brand
+          schema: { type: string }
+        - in: query
+          name: sort
+          schema: { type: string }
+        - in: query
+          name: per_page
+          schema: { type: integer }
+      responses:
+        '200':
+          description: Paginated products
+  /products/{idOrSlug}:
+    get:
+      summary: Product detail
+      security: []
+      parameters:
+        - in: path
+          name: idOrSlug
+          required: true
+          schema: { type: string }
+      responses:
+        '200':
+          description: Product
+  /auth/token:
+    post:
+      summary: Issue admin API token
+      security: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [email, password]
+              properties:
+                email: { type: string, format: email }
+                password: { type: string }
+                name: { type: string }
+                scopes:
+                  type: array
+                  items: { type: string }
+                expires_days: { type: integer }
+      responses:
+        '201':
+          description: Token issued once
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/TokenResponse'
+  /auth/customer/token:
+    post:
+      summary: Issue customer API token
+      security: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [email, password]
+              properties:
+                email: { type: string, format: email }
+                password: { type: string }
+      responses:
+        '201':
+          description: Token issued once
+  /auth/me:
+    get:
+      summary: Current token profile
+      responses:
+        '200':
+          description: Profile and scopes
+  /cart:
+    get:
+      summary: Cart summary
+      security: []
+      parameters:
+        - in: header
+          name: X-Cart-Token
+          schema: { type: string }
+      responses:
+        '200':
+          description: Cart
+  /checkout/prepare:
+    post:
+      summary: Prepare checkout quote
+      security: []
+      responses:
+        '200':
+          description: Quote + placement_key
+  /checkout/place:
+    post:
+      summary: Place order
+      security: []
+      responses:
+        '201':
+          description: Order created
+  /orders:
+    get:
+      summary: List orders
+      responses:
+        '200':
+          description: Orders
+  /webhooks/endpoints:
+    get:
+      summary: List webhook endpoints
+      responses:
+        '200':
+          description: Endpoints
+    post:
+      summary: Create webhook endpoint
+      responses:
+        '201':
+          description: Created
+}
