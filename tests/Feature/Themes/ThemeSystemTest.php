@@ -68,7 +68,7 @@ class ThemeSystemTest extends TestCase
             'version' => '1.2.0',
             'author' => 'Acme Co',
             'description' => 'Third party theme',
-            'min_core_version' => '1.0.0',
+            'min_core_version' => '0.0.0',
             'assets' => [
                 'vite' => true,
                 'css' => ['assets/css/storefront.css'],

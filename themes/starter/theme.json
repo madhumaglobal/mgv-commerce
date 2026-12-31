@@ -5,7 +5,7 @@
   "version": "1.0.0",
   "author": "MGV",
   "description": "Minimal child theme that overrides the home layout and relies on the default theme for other storefront views.",
-  "min_core_version": "1.0.0",
+  "min_core_version": "0.4.0",
   "parent": "default",
   "config": {},
   "assets": {

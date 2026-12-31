@@ -28,7 +28,7 @@ class ThemeCompatibilityValidatorTest extends TestCase
             'version' => '1.0.0',
             'author' => 'MGV',
             'description' => 'Fallback',
-            'min_core_version' => '1.0.0',
+            'min_core_version' => '0.0.0',
             'required_views' => ['layouts.storefront'],
         ], [
             'views/layouts/storefront.blade.php' => '<html>fallback</html>',
@@ -49,7 +49,7 @@ class ThemeCompatibilityValidatorTest extends TestCase
             'version' => '1.0.0',
             'author' => 'Acme',
             'description' => 'A valid theme',
-            'min_core_version' => '1.0.0',
+            'min_core_version' => '0.0.0',
             'required_views' => ['layouts.storefront'],
         ], [
             'views/layouts/storefront.blade.php' => '<html></html>',
@@ -70,7 +70,7 @@ class ThemeCompatibilityValidatorTest extends TestCase
             'version' => '1.0.0',
             'author' => 'Acme',
             'description' => 'Contains payment logic',
-            'min_core_version' => '1.0.0',
+            'min_core_version' => '0.0.0',
         ], [
             'views/layouts/storefront.blade.php' => '<html></html>',
             'Helpers.php' => "<?php\nclass Helpers { public function run(PaymentGateway \$g) { return \$g->charge([]); } }\n",
@@ -91,7 +91,7 @@ class ThemeCompatibilityValidatorTest extends TestCase
             'version' => '1.0.0',
             'author' => 'Acme',
             'description' => 'Mismatch',
-            'min_core_version' => '1.0.0',
+            'min_core_version' => '0.0.0',
         ], [
             'views/layouts/storefront.blade.php' => '<html></html>',
         ]);

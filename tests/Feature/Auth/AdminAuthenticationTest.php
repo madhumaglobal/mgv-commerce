@@ -47,6 +47,42 @@ class AdminAuthenticationTest extends TestCase
         $this->assertGuest('web');
     }
 
+    public function test_unverified_admin_can_login_and_open_the_dashboard(): void
+    {
+        $user = User::factory()->unverified()->create([
+            'email' => 'unverified-owner@example.com',
+            'password' => 'Password12345',
+        ]);
+        $user->assignRole('store_owner');
+
+        $this->post('/admin/login', [
+            'email' => 'unverified-owner@example.com',
+            'password' => 'Password12345',
+        ])->assertRedirect(route('admin.dashboard'));
+
+        $this->get(route('admin.dashboard'))->assertOk();
+        $this->assertAuthenticatedAs($user, 'web');
+    }
+
+    public function test_admin_email_change_does_not_block_dashboard_access(): void
+    {
+        $user = User::factory()->create([
+            'email' => 'owner@example.com',
+            'password' => 'Password12345',
+        ]);
+        $user->assignRole('store_owner');
+
+        $this->actingAs($user, 'web')
+            ->patch(route('admin.profile.update'), [
+                'name' => $user->name,
+                'email' => 'updated-owner@example.com',
+            ])
+            ->assertRedirect();
+
+        $this->get(route('admin.dashboard'))->assertOk();
+        $this->assertSame('updated-owner@example.com', $user->fresh()->email);
+    }
+
     public function test_inactive_admin_cannot_login(): void
     {
         $user = User::factory()->inactive()->create([

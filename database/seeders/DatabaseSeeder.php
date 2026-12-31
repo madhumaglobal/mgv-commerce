@@ -21,11 +21,11 @@ class DatabaseSeeder extends Seeder
             [
                 'name' => 'Super Admin',
                 'password' => 'password',
-                'email_verified_at' => now(),
                 'is_active' => true,
             ]
         );
 
+        $admin->forceFill(['email_verified_at' => $admin->email_verified_at ?? now()])->save();
         $admin->assignRole('super_admin');
     }
 }

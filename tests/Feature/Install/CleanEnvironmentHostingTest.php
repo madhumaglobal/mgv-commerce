@@ -35,11 +35,11 @@ class CleanEnvironmentHostingTest extends TestCase
         $version = app(ApplicationVersion::class)->current();
         $token = app(InstallationLock::class)->create([
             'method' => 'clean-environment-test',
-            'version' => '0.9.0',
+            'version' => '0.3.0',
         ]);
         $this->assertNotSame('', $token);
         $this->assertTrue(app(InstallationLock::class)->installed());
-        $this->assertSame('0.9.0', app(UpgradeManager::class)->installedVersion());
+        $this->assertSame('0.3.0', app(UpgradeManager::class)->installedVersion());
 
         $status = app(UpgradeManager::class)->validate();
         $this->assertTrue($status['installed']);
@@ -52,7 +52,7 @@ class CleanEnvironmentHostingTest extends TestCase
 
         $dry = app(UpgradeManager::class)->run(dryRun: true, useMaintenance: false);
         $this->assertTrue($dry['dry_run']);
-        $this->assertSame('0.9.0', app(UpgradeManager::class)->installedVersion());
+        $this->assertSame('0.3.0', app(UpgradeManager::class)->installedVersion());
 
         $result = app(UpgradeManager::class)->run(dryRun: false, useMaintenance: false);
         $this->assertFalse($result['dry_run']);

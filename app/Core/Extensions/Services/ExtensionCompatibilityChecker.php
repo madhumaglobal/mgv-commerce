@@ -33,7 +33,7 @@ class ExtensionCompatibilityChecker
             $errors[] = "Requires PHP {$phpConstraint}; running ".PHP_VERSION.'.';
         }
 
-        $mgvConstraint = (string) ($manifest->requires['mgv'] ?? '^1.0');
+        $mgvConstraint = (string) ($manifest->requires['mgv'] ?? '^0.4');
         $core = $this->normalizeCoreVersion($this->version->current());
         if (! $this->satisfiesConstraint($core, $mgvConstraint)) {
             $errors[] = "Requires MGV core {$mgvConstraint}; installed version is {$this->version->current()}.";

@@ -8,6 +8,10 @@ return new class extends Migration
 {
     public function up(): void
     {
+        if (Schema::hasTable('cod_settlements')) {
+            return;
+        }
+
         Schema::create('cod_settlements', function (Blueprint $table) {
             $table->ulid('id')->primary();
             $table->foreignUlid('payment_id')->constrained('payments')->cascadeOnDelete();
@@ -15,7 +19,7 @@ return new class extends Migration
             $table->string('type', 32); // collected | settled
             $table->decimal('amount', 20, 4);
             $table->string('currency', 3);
-            $table->foreignUlid('recorded_by')->nullable()->constrained('users')->nullOnDelete();
+            $table->foreignId('recorded_by')->nullable()->constrained('users')->nullOnDelete();
             $table->timestamp('recorded_at');
             $table->string('notes')->nullable();
             $table->json('meta')->nullable();

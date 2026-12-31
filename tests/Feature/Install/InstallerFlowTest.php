@@ -72,9 +72,10 @@ class InstallerFlowTest extends TestCase
             'password_confirmation' => 'secure-password-123',
         ])->assertRedirect(route('install.application'));
 
-        $this->assertTrue(
-            User::query()->where('email', 'owner@example.com')->exists()
-        );
+        $admin = User::query()->where('email', 'owner@example.com')->first();
+
+        $this->assertNotNull($admin);
+        $this->assertNotNull($admin->email_verified_at);
 
         $this->post('/install/application', [
             'app_name' => 'MGV Commerce',
@@ -92,6 +93,13 @@ class InstallerFlowTest extends TestCase
 
         $this->assertTrue($this->app->make(InstallationLock::class)->installed());
         $this->assertTrue(User::query()->where('email', 'owner@example.com')->exists());
+
+        $this->post('/admin/login', [
+            'email' => 'owner@example.com',
+            'password' => 'secure-password-123',
+        ])->assertRedirect(route('admin.dashboard'));
+
+        $this->get('/admin')->assertOk();
 
         $this->get('/install')->assertRedirect('/');
 

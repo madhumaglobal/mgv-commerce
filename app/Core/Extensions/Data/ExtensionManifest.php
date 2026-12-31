@@ -56,7 +56,7 @@ final class ExtensionManifest
             description: (string) ($data['description'] ?? ''),
             provider: (string) ($data['provider'] ?? ''),
             requires: [
-                'mgv' => (string) ($requires['mgv'] ?? '^1.0'),
+                'mgv' => (string) ($requires['mgv'] ?? '^0.4'),
                 'php' => (string) ($requires['php'] ?? '^8.3'),
                 'modules' => $modules,
                 'extensions' => $extDeps,

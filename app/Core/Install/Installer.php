@@ -239,11 +239,11 @@ class Installer
             [
                 'name' => $data['name'],
                 'password' => $data['password'], // hashed via User casts
-                'email_verified_at' => now(),
                 'is_active' => true,
             ]
         );
 
+        $user->forceFill(['email_verified_at' => now()])->save();
         $user->assignRole('super_admin');
 
         $this->state->put('admin', [

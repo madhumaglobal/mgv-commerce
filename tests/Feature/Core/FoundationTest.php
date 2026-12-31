@@ -22,7 +22,8 @@ class FoundationTest extends TestCase
         $this->assertSame('MGV Commerce', config('app.name'));
         $this->assertSame('MGV Commerce', $version->name());
         $this->assertSame('Madhuma Global Ventures Pvt. Ltd.', $version->vendor());
-        $this->assertNotEmpty($version->current());
+        $this->assertSame('0.4.0', $version->current());
+        $this->assertSame('0.4.0', trim((string) file_get_contents(base_path('VERSION'))));
     }
 
     public function test_store_configuration_is_centralized(): void

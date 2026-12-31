@@ -29,14 +29,7 @@ class ProfileController extends Controller
             'email' => ['required', 'email', 'max:255', 'unique:users,email,'.$user->id],
         ]);
 
-        $emailChanged = $validated['email'] !== $user->email;
-
         $user->fill($validated);
-
-        if ($emailChanged) {
-            $user->email_verified_at = null;
-        }
-
         $user->save();
 
         return back()->with('status', 'Profile updated.');

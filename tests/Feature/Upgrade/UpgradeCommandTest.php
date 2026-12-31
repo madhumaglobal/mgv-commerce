@@ -17,19 +17,19 @@ class UpgradeCommandTest extends TestCase
     {
         $lock = app(InstallationLock::class);
         $lock->updateMeta([
-            'version' => '0.9.0',
+            'version' => '0.3.0',
         ]);
 
         $this->artisan('mgv:version')
             ->assertSuccessful()
             ->expectsOutputToContain(app(ApplicationVersion::class)->current())
-            ->expectsOutputToContain('0.9.0');
+            ->expectsOutputToContain('0.3.0');
     }
 
     public function test_upgrade_dry_run_does_not_change_lock_version(): void
     {
         $lock = app(InstallationLock::class);
-        $lock->updateMeta(['version' => '0.9.0']);
+        $lock->updateMeta(['version' => '0.3.0']);
 
         $log = storage_path('logs/mgv-upgrade-test-'.uniqid('', true).'.log');
         config(['mgv.upgrade.log_path' => $log]);
@@ -37,7 +37,7 @@ class UpgradeCommandTest extends TestCase
         $this->artisan('mgv:upgrade', ['--dry-run' => true])
             ->assertSuccessful();
 
-        $this->assertSame('0.9.0', app(UpgradeManager::class)->installedVersion());
+        $this->assertSame('0.3.0', app(UpgradeManager::class)->installedVersion());
         $this->assertTrue(File::exists($log));
         $this->assertStringContainsString('Dry-run', File::get($log));
     }
@@ -45,7 +45,7 @@ class UpgradeCommandTest extends TestCase
     public function test_upgrade_updates_lock_to_package_version(): void
     {
         $lock = app(InstallationLock::class);
-        $lock->updateMeta(['version' => '0.9.0']);
+        $lock->updateMeta(['version' => '0.3.0']);
 
         $log = storage_path('logs/mgv-upgrade-test-'.uniqid('', true).'.log');
         config(['mgv.upgrade.log_path' => $log]);
@@ -59,7 +59,7 @@ class UpgradeCommandTest extends TestCase
 
         $this->assertSame($package, app(UpgradeManager::class)->installedVersion());
         $payload = $lock->read();
-        $this->assertSame('0.9.0', $payload['previous_version'] ?? null);
+        $this->assertSame('0.3.0', $payload['previous_version'] ?? null);
         $this->assertNotEmpty($payload['upgraded_at'] ?? null);
         $this->assertStringContainsString('Installation lock version updated to '.$package, File::get($log));
     }
