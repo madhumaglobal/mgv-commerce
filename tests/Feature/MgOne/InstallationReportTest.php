@@ -29,7 +29,7 @@ class InstallationReportTest extends TestCase
         Http::preventStrayRequests();
         Http::fake([
             'https://madhumaglobal.com/api/v1/products/mgv-commerce/public/updates/check' => Http::response([
-                'data' => ['latest_version' => '0.5.0'],
+                'data' => ['latest_version' => '0.6.0'],
             ]),
             'https://madhumaglobal.com/api/v1/products/mgv-commerce/public/installations/check-in' => Http::response([
                 'data' => [
@@ -58,7 +58,7 @@ class InstallationReportTest extends TestCase
         Http::preventStrayRequests();
         Http::fake([
             'https://madhumaglobal.com/api/v1/products/mgv-commerce/public/updates/check' => Http::response([
-                'data' => ['latest_version' => '0.5.0'],
+                'data' => ['latest_version' => '0.6.0'],
             ]),
             'https://madhumaglobal.com/api/v1/products/mgv-commerce/public/installations/check-in' => Http::response([
                 'data' => ['installation_key' => 'mgi_live_key'],
@@ -78,7 +78,7 @@ class InstallationReportTest extends TestCase
         Http::preventStrayRequests();
         Http::fake([
             'https://madhumaglobal.com/api/v1/products/mgv-commerce/public/updates/check' => Http::response([
-                'data' => ['latest_version' => '0.5.0'],
+                'data' => ['latest_version' => '0.6.0'],
             ]),
             'https://madhumaglobal.com/api/v1/products/mgv-commerce/public/installations/check-in' => Http::failedConnection(),
         ]);

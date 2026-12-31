@@ -37,7 +37,7 @@ final class ThemeManifest
             version: (string) ($data['version'] ?? '0.0.0'),
             author: (string) ($data['author'] ?? ''),
             description: (string) ($data['description'] ?? ''),
-            minCoreVersion: (string) ($data['min_core_version'] ?? $data['requires']['mgv'] ?? '0.5.0'),
+            minCoreVersion: (string) ($data['min_core_version'] ?? $data['requires']['mgv'] ?? '0.6.0'),
             config: is_array($data['config'] ?? null) ? $data['config'] : [],
             assets: is_array($data['assets'] ?? null) ? $data['assets'] : [],
             requiredViews: array_values(array_filter(array_map('strval', (array) ($data['required_views'] ?? [])))),

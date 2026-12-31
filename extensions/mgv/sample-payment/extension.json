@@ -8,7 +8,7 @@
   "description": "Example payment extension that registers an offline invoice gateway for checkout.",
   "provider": "Mgv\\SamplePayment\\SamplePaymentServiceProvider",
   "requires": {
-    "mgv": "^0.5",
+    "mgv": "^0.6",
     "php": "^8.3",
     "modules": ["payments", "store"],
     "extensions": []

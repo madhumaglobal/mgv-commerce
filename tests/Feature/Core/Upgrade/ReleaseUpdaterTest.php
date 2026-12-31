@@ -103,6 +103,55 @@ class ReleaseUpdaterTest extends TestCase
         $this->assertSame("1.2.0\n", file_get_contents($this->root.'/VERSION'));
     }
 
+    public function test_install_keeps_path_package_symlinks_instead_of_copying_onto_them(): void
+    {
+        $this->requireZip();
+        $this->seedStore('1.0.0');
+        $this->writeFile('extensions/mgv/hello-utility/src/Hello.php', 'OLD');
+        mkdir($this->root.'/vendor/mgv', 0755, true);
+        symlink('../../extensions/mgv/hello-utility/', $this->root.'/vendor/mgv/hello-utility');
+        $this->connection = $this->database('before');
+        $zip = $this->zipPackage('1.2.0', [
+            'VERSION' => "1.2.0\n",
+            'extensions/mgv/hello-utility/src/Hello.php' => 'NEW',
+        ], null, [
+            'vendor/mgv/hello-utility' => '../../extensions/mgv/hello-utility/',
+        ]);
+
+        $this->updater(
+            static fn (string $version): string => $zip,
+            static function (): void {},
+        )->install('1.2.0');
+
+        $this->assertTrue(is_link($this->root.'/vendor/mgv/hello-utility'));
+        $this->assertSame('../../extensions/mgv/hello-utility/', readlink($this->root.'/vendor/mgv/hello-utility'));
+        $this->assertSame('NEW', file_get_contents($this->root.'/extensions/mgv/hello-utility/src/Hello.php'));
+        $this->assertSame('NEW', file_get_contents($this->root.'/vendor/mgv/hello-utility/src/Hello.php'));
+    }
+
+    public function test_install_replaces_an_extracted_symlink_file_with_a_real_link(): void
+    {
+        $this->requireZip();
+        $this->seedStore('1.0.0');
+        $this->writeFile('extensions/mgv/hello-utility/src/Hello.php', 'OLD');
+        $this->writeFile('vendor/mgv/hello-utility', '../../extensions/mgv/hello-utility/');
+        $this->connection = $this->database('before');
+        $zip = $this->zipPackage('1.2.0', [
+            'VERSION' => "1.2.0\n",
+            'extensions/mgv/hello-utility/src/Hello.php' => 'NEW',
+        ], null, [
+            'vendor/mgv/hello-utility' => '../../extensions/mgv/hello-utility/',
+        ]);
+
+        $this->updater(
+            static fn (string $version): string => $zip,
+            static function (): void {},
+        )->install('1.2.0');
+
+        $this->assertTrue(is_link($this->root.'/vendor/mgv/hello-utility'));
+        $this->assertSame('NEW', file_get_contents($this->root.'/vendor/mgv/hello-utility/src/Hello.php'));
+    }
+
     public function test_successful_install_reports_the_download(): void
     {
         $this->requireZip();
@@ -396,8 +445,9 @@ class ReleaseUpdaterTest extends TestCase
 
     /**
      * @param  array<string, string>  $files
+     * @param  array<string, string>  $links
      */
-    private function zipPackage(string $version, array $files, ?string $extra = null): string
+    private function zipPackage(string $version, array $files, ?string $extra = null, array $links = []): string
     {
         $path = $this->root.'/source.zip';
         $zip = new ZipArchive;
@@ -407,6 +457,12 @@ class ReleaseUpdaterTest extends TestCase
 
         foreach ($files as $name => $contents) {
             $zip->addFromString('mgv-commerce-'.$version.'/'.$name, $contents);
+        }
+
+        foreach ($links as $name => $target) {
+            $entry = 'mgv-commerce-'.$version.'/'.$name;
+            $zip->addFromString($entry, $target);
+            $zip->setExternalAttributesName($entry, ZipArchive::OPSYS_UNIX, 0120777 << 16);
         }
 
         if ($extra !== null) {
@@ -470,7 +526,11 @@ class ReleaseUpdaterTest extends TestCase
         );
 
         foreach ($items as $item) {
-            $item->isDir() ? @rmdir($item->getPathname()) : @unlink($item->getPathname());
+            if ($item->isLink() || ! $item->isDir()) {
+                @unlink($item->getPathname());
+            } else {
+                @rmdir($item->getPathname());
+            }
         }
 
         @rmdir($directory);

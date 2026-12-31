@@ -65,9 +65,9 @@ class UpdatesTest extends TestCase
         Http::fake([
             'https://madhumaglobal.com/api/v1/products/mgv-commerce/public/updates/check' => Http::response([
                 'data' => [
-                    'latest_version' => '0.6.0',
+                    'latest_version' => '0.7.0',
                     'latest_release' => [
-                        'version' => '0.6.0',
+                        'version' => '0.7.0',
                         'changelog' => 'Adds shipping labels.',
                     ],
                 ],
@@ -82,7 +82,7 @@ class UpdatesTest extends TestCase
         $this->actingAs($admin, 'web')
             ->get(route('admin.updates.index'))
             ->assertOk()
-            ->assertSee('0.6.0')
+            ->assertSee('0.7.0')
             ->assertSee('Adds shipping labels.')
             ->assertSee('Update now')
             ->assertSee('is ready to install');
@@ -90,7 +90,7 @@ class UpdatesTest extends TestCase
         $this->actingAs($admin, 'web')
             ->get(route('admin.dashboard'))
             ->assertOk()
-            ->assertSee('MGV Commerce 0.6.0 is available')
+            ->assertSee('MGV Commerce 0.7.0 is available')
             ->assertSee('Review update');
     }
 
@@ -106,9 +106,9 @@ class UpdatesTest extends TestCase
                 ])
                 ->push([
                     'data' => [
-                        'latest_version' => '0.6.0',
+                        'latest_version' => '0.7.0',
                         'latest_release' => [
-                            'version' => '0.6.0',
+                            'version' => '0.7.0',
                             'changelog' => 'Adds shipping labels.',
                         ],
                     ],
@@ -133,7 +133,7 @@ class UpdatesTest extends TestCase
         $this->actingAs($admin, 'web')
             ->get(route('admin.updates.index'))
             ->assertOk()
-            ->assertSee('0.6.0')
+            ->assertSee('0.7.0')
             ->assertSee('Adds shipping labels.');
     }
 

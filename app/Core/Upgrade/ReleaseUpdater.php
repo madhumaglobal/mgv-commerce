@@ -249,18 +249,14 @@ class ReleaseUpdater
         ];
 
         foreach (array_reverse($manifest['created']) as $relative) {
-            $path = $this->path($relative);
-
-            if (is_file($path)) {
-                @unlink($path);
-            }
+            $this->removePath($this->path($relative));
         }
 
         foreach ($manifest['overwritten'] as $relative) {
             $from = $this->path($backup).DIRECTORY_SEPARATOR.'files'.DIRECTORY_SEPARATOR.str_replace('/', DIRECTORY_SEPARATOR, $relative);
             $to = $this->path($relative);
 
-            if (! is_file($from) || ! copy($from, $to)) {
+            if (! $this->restorePath($from, $to)) {
                 throw new UpdateException('The previous files could not be restored.');
             }
 
@@ -421,11 +417,62 @@ class ReleaseUpdater
         }
 
         $extracted = $zip->extractTo($destination);
+
+        if ($extracted === true) {
+            $this->restoreArchiveLinks($zip, $destination);
+        }
+
         $zip->close();
 
         if ($extracted !== true) {
             throw new UpdateException('The release archive is not valid.');
         }
+    }
+
+    private function restoreArchiveLinks(ZipArchive $zip, string $destination): void
+    {
+        for ($index = 0; $index < $zip->numFiles; $index++) {
+            $name = $zip->getNameIndex($index);
+
+            if (! is_string($name) || str_ends_with(str_replace('\\', '/', $name), '/') || ! $this->archiveEntryIsLink($zip, $index)) {
+                continue;
+            }
+
+            $path = $destination.DIRECTORY_SEPARATOR.str_replace('/', DIRECTORY_SEPARATOR, str_replace('\\', '/', $name));
+            $target = $zip->getFromIndex($index);
+
+            if (! is_string($target) || $target === '' || $this->unsafeLinkTarget($target)) {
+                throw new UpdateException('The release archive is not valid.');
+            }
+
+            $this->removePath($path);
+            $this->ensureDirectory(dirname($path));
+
+            if (! @symlink($target, $path)) {
+                throw new UpdateException('The release archive is not valid.');
+            }
+        }
+    }
+
+    private function archiveEntryIsLink(ZipArchive $zip, int $index): bool
+    {
+        $opsys = 0;
+        $attributes = 0;
+
+        if (! $zip->getExternalAttributesIndex($index, $opsys, $attributes) || $opsys !== ZipArchive::OPSYS_UNIX) {
+            return false;
+        }
+
+        return (($attributes >> 16) & 0xF000) === 0xA000;
+    }
+
+    private function unsafeLinkTarget(string $target): bool
+    {
+        $target = str_replace('\\', '/', $target);
+
+        return $target === ''
+            || str_starts_with($target, '/')
+            || str_contains($target, "\0");
     }
 
     private function unsafeArchiveName(string $name): bool
@@ -472,18 +519,22 @@ class ReleaseUpdater
             $source = $packageRoot.str_replace('/', DIRECTORY_SEPARATOR, $relative);
             $destination = $this->path($relative);
 
-            if (is_link($source) || ! is_file($source)) {
+            if (is_link($source)) {
+                $this->applyLink($source, $destination, $relative, $backupRelative, $manifest);
+
                 continue;
             }
 
-            if (is_file($destination)) {
-                $backup = $this->path($backupRelative).DIRECTORY_SEPARATOR.'files'.DIRECTORY_SEPARATOR.str_replace('/', DIRECTORY_SEPARATOR, $relative);
-                $this->ensureDirectory(dirname($backup));
+            if (! is_file($source)) {
+                continue;
+            }
 
-                if (! copy($destination, $backup)) {
-                    throw new UpdateException('The backup could not be saved.');
-                }
+            if (is_dir($destination) && ! is_link($destination)) {
+                throw new UpdateException('The release could not be copied into place.');
+            }
 
+            if (is_link($destination) || is_file($destination)) {
+                $this->backupPath($destination, $relative, $backupRelative);
                 $manifest['overwritten'][] = $relative;
             } else {
                 $manifest['created'][] = $relative;
@@ -491,6 +542,7 @@ class ReleaseUpdater
 
             $this->savePending($backupRelative, $manifest);
             $this->ensureDirectory(dirname($destination));
+            $this->removePath($destination);
 
             if (! copy($source, $destination)) {
                 throw new UpdateException('The release could not be copied into place.');
@@ -521,14 +573,10 @@ class ReleaseUpdater
 
                 $path = $directory.DIRECTORY_SEPARATOR.$name;
 
-                if (is_link($path)) {
-                    continue;
-                }
-
-                if (is_dir($path)) {
-                    $walk($path, $relative);
-                } elseif (is_file($path)) {
+                if (is_link($path) || is_file($path)) {
                     $files[] = $relative;
+                } elseif (is_dir($path)) {
+                    $walk($path, $relative);
                 }
             }
         };
@@ -581,6 +629,79 @@ class ReleaseUpdater
 
         if (file_put_contents($destination, $contents) === false) {
             throw new UpdateException('The release could not be copied into place.');
+        }
+    }
+
+    /**
+     * @param  array{overwritten: list<string>, created: list<string>}  $manifest
+     */
+    private function applyLink(string $source, string $destination, string $relative, string $backupRelative, array &$manifest): void
+    {
+        $target = readlink($source);
+
+        if (! is_string($target) || $this->unsafeLinkTarget($target)) {
+            throw new UpdateException('The release archive is not valid.');
+        }
+
+        if (is_dir($destination) && ! is_link($destination)) {
+            return;
+        }
+
+        if (is_link($destination) || is_file($destination)) {
+            $this->backupPath($destination, $relative, $backupRelative);
+            $manifest['overwritten'][] = $relative;
+        } else {
+            $manifest['created'][] = $relative;
+        }
+
+        $this->savePending($backupRelative, $manifest);
+        $this->ensureDirectory(dirname($destination));
+        $this->removePath($destination);
+
+        if (! @symlink($target, $destination)) {
+            throw new UpdateException('The release could not be copied into place.');
+        }
+    }
+
+    private function backupPath(string $destination, string $relative, string $backupRelative): void
+    {
+        $backup = $this->path($backupRelative).DIRECTORY_SEPARATOR.'files'.DIRECTORY_SEPARATOR.str_replace('/', DIRECTORY_SEPARATOR, $relative);
+        $this->ensureDirectory(dirname($backup));
+        $this->removePath($backup);
+
+        if (is_link($destination)) {
+            $target = readlink($destination);
+
+            if (! is_string($target) || ! @symlink($target, $backup)) {
+                throw new UpdateException('The backup could not be saved.');
+            }
+
+            return;
+        }
+
+        if (! is_file($destination) || ! copy($destination, $backup)) {
+            throw new UpdateException('The backup could not be saved.');
+        }
+    }
+
+    private function restorePath(string $from, string $to): bool
+    {
+        $this->ensureDirectory(dirname($to));
+        $this->removePath($to);
+
+        if (is_link($from)) {
+            $target = readlink($from);
+
+            return is_string($target) && @symlink($target, $to);
+        }
+
+        return is_file($from) && copy($from, $to);
+    }
+
+    private function removePath(string $path): void
+    {
+        if (is_link($path) || is_file($path)) {
+            @unlink($path);
         }
     }
 
@@ -1009,7 +1130,11 @@ class ReleaseUpdater
         );
 
         foreach ($items as $item) {
-            $item->isDir() ? @rmdir($item->getPathname()) : @unlink($item->getPathname());
+            if ($item->isLink() || ! $item->isDir()) {
+                @unlink($item->getPathname());
+            } else {
+                @rmdir($item->getPathname());
+            }
         }
 
         @rmdir($directory);

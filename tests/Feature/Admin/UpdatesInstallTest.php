@@ -45,13 +45,13 @@ class UpdatesInstallTest extends TestCase
 
         $this->mock(ReleaseUpdater::class, function ($mock): void {
             $mock->shouldReceive('recoverIfNeeded')->andReturnNull();
-            $mock->shouldReceive('install')->once()->with('0.6.0');
+            $mock->shouldReceive('install')->once()->with('0.7.0');
         });
 
         $this->actingAs($this->admin(), 'web')
             ->post(route('admin.updates.install'))
             ->assertRedirect(route('admin.updates.index'))
-            ->assertSessionHas('status', 'MGV Commerce 0.6.0 is installed. A backup of the previous release was saved first.');
+            ->assertSessionHas('status', 'MGV Commerce 0.7.0 is installed. A backup of the previous release was saved first.');
     }
 
     public function test_failed_install_shows_the_restore_message(): void
@@ -63,7 +63,7 @@ class UpdatesInstallTest extends TestCase
             $mock->shouldReceive('recoverIfNeeded')->andReturnNull();
             $mock->shouldReceive('install')
                 ->once()
-                ->with('0.6.0')
+                ->with('0.7.0')
                 ->andThrow(new UpdateException('The update did not finish, so this store was restored to the previous release.'));
         });
 
@@ -104,9 +104,9 @@ class UpdatesInstallTest extends TestCase
         Http::fake([
             'https://madhumaglobal.com/api/v1/products/mgv-commerce/public/updates/check' => Http::response([
                 'data' => [
-                    'latest_version' => '0.6.0',
+                    'latest_version' => '0.7.0',
                     'latest_release' => [
-                        'version' => '0.6.0',
+                        'version' => '0.7.0',
                         'changelog' => 'Adds shipping labels.',
                     ],
                 ],

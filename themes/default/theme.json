@@ -5,7 +5,7 @@
   "version": "1.0.0",
   "author": "Madhuma Global Ventures Pvt. Ltd.",
   "description": "Official storefront theme for MGV Commerce. Presentation only — uses documented storefront interfaces.",
-  "min_core_version": "0.5.0",
+  "min_core_version": "0.6.0",
   "parent": null,
   "config": {
     "supports_dark_mode": true,
