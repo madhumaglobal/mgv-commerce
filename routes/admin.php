@@ -22,6 +22,8 @@ use App\Http\Controllers\Admin\ProBannerController;
 use App\Http\Controllers\Admin\ProductLicenseController;
 use App\Http\Controllers\Admin\ServicesController;
 use App\Http\Controllers\Admin\SupportController;
+use App\Http\Controllers\Admin\UpdatesController;
+use App\Http\Middleware\ReportMgOneInstallation;
 use App\Modules\Brands\Http\Controllers\Admin\BrandController;
 use App\Modules\Catalog\Http\Controllers\Admin\AttributeController;
 use App\Modules\Catalog\Http\Controllers\Admin\AttributeValueController;
@@ -64,7 +66,7 @@ Route::middleware('web')->prefix('admin')->name('admin.')->group(function () {
         Route::post('reset-password', [NewPasswordController::class, 'store'])->name('password.store');
     });
 
-    Route::middleware(['auth:web', EnsureUserIsActive::class.':web', EnsureAdminAccess::class])->group(function () {
+    Route::middleware(['auth:web', EnsureUserIsActive::class.':web', EnsureAdminAccess::class, ReportMgOneInstallation::class])->group(function () {
         Route::post('logout', [AuthenticatedSessionController::class, 'destroy'])->name('logout');
 
         Route::get('verify-email', EmailVerificationPromptController::class)->name('verification.notice');
@@ -77,6 +79,9 @@ Route::middleware('web')->prefix('admin')->name('admin.')->group(function () {
 
         Route::get('/', DashboardController::class)->name('dashboard');
         Route::get('dashboard', DashboardController::class);
+
+        Route::get('updates', [UpdatesController::class, 'index'])->name('updates.index');
+        Route::post('updates/check', [UpdatesController::class, 'check'])->name('updates.check');
 
         Route::get('services', [ServicesController::class, 'index'])->name('services.index');
         Route::get('license', [ProductLicenseController::class, 'index'])->name('license.index');

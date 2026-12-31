@@ -21,6 +21,7 @@
 /storage/pail
 /storage/app/mgv/runtime.json
 /storage/app/mgv/installed.lock
+/storage/app/mgv/installation.json
 /dist
 
 

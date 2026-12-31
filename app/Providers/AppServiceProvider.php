@@ -4,6 +4,8 @@ namespace App\Providers;
 
 use App\Core\Themes\StoreAppearance;
 use App\Modules\Store\Contracts\StoreSettingsContract;
+use App\Services\MgOne\InstallationReport;
+use App\Services\MgOne\UpdateCheck;
 use Illuminate\Pagination\Paginator;
 use Illuminate\Support\Facades\View;
 use Illuminate\Support\ServiceProvider;
@@ -13,7 +15,8 @@ class AppServiceProvider extends ServiceProvider
 {
     public function register(): void
     {
-        //
+        $this->app->scoped(UpdateCheck::class);
+        $this->app->scoped(InstallationReport::class);
     }
 
     public function boot(): void

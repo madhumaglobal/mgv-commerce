@@ -19,6 +19,8 @@ abstract class TestCase extends BaseTestCase
 
     protected ?string $testingEnvPath = null;
 
+    protected ?string $testingInstallationPath = null;
+
     protected function setUp(): void
     {
         parent::setUp();
@@ -27,6 +29,7 @@ abstract class TestCase extends BaseTestCase
 
         $this->testingLockPath = storage_path('framework/testing/mgv-lock-'.uniqid('', true).'.lock');
         $this->testingEnvPath = storage_path('framework/testing/mgv-env-'.uniqid('', true));
+        $this->testingInstallationPath = storage_path('framework/testing/mgv-installation-'.uniqid('', true).'.json');
 
         if (! is_dir(dirname($this->testingLockPath))) {
             mkdir(dirname($this->testingLockPath), 0755, true);
@@ -36,6 +39,7 @@ abstract class TestCase extends BaseTestCase
 
         config([
             'mgv.install.lock_path' => $this->testingLockPath,
+            'mgone.installation_store_path' => $this->testingInstallationPath,
         ]);
 
         $this->app->forgetInstance(InstallationLock::class);
@@ -58,6 +62,10 @@ abstract class TestCase extends BaseTestCase
 
         if (is_string($this->testingEnvPath) && file_exists($this->testingEnvPath)) {
             @unlink($this->testingEnvPath);
+        }
+
+        if (is_string($this->testingInstallationPath) && file_exists($this->testingInstallationPath)) {
+            @unlink($this->testingInstallationPath);
         }
 
         parent::tearDown();

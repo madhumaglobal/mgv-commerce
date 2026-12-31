@@ -8,6 +8,7 @@ use App\Core\Logging\ActivityLogger;
 use App\Core\Version\ApplicationVersion;
 use App\Models\User;
 use App\Modules\Store\Contracts\StoreSettingsContract;
+use App\Services\MgOne\InstallationReport;
 use Illuminate\Support\Facades\Artisan;
 use Illuminate\Support\Facades\Schema;
 use Throwable;
@@ -25,6 +26,7 @@ class Installer
         private readonly StoreConfiguration $store,
         private readonly ApplicationVersion $version,
         private readonly ActivityLogger $activity,
+        private readonly InstallationReport $installations,
     ) {}
 
     public function isInstalled(): bool
@@ -349,6 +351,12 @@ class Installer
 
         $this->state->markCompleted(InstallSteps::COMPLETE);
         $this->state->clear();
+
+        try {
+            $this->installations->report();
+        } catch (Throwable) {
+            // Installation succeeds even if Madhuma Global cannot be reached.
+        }
 
         return $summary;
     }

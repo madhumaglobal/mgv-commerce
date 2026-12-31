@@ -140,6 +140,7 @@
         </header>
 
         <main class="admin-content">
+            @include('admin.partials.update-banner')
             @include('admin.partials.pro-banner')
 
             @isset($breadcrumbs)

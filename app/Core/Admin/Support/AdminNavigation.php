@@ -141,6 +141,7 @@ class AdminNavigation
                     ['key' => 'extensions', 'label' => 'Extensions', 'route' => 'admin.extensions.index', 'permission' => 'extensions.view', 'icon' => 'extensions'],
                     ['key' => 'services', 'label' => 'Services', 'route' => 'admin.services.index', 'permission' => 'admin.access', 'icon' => 'services'],
                     ['key' => 'license', 'label' => 'Pro license', 'route' => 'admin.license.index', 'permission' => 'admin.access', 'icon' => 'license'],
+                    ['key' => 'updates', 'label' => 'Updates', 'route' => 'admin.updates.index', 'permission' => 'admin.access', 'icon' => 'updates'],
                     ['key' => 'support', 'label' => 'Support', 'route' => 'admin.support.index', 'permission' => 'admin.access', 'icon' => 'support'],
                 ],
             ],
