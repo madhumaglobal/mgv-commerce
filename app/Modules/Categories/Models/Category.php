@@ -2,6 +2,7 @@
 
 namespace App\Modules\Categories\Models;
 
+use App\Core\Media\PublicUploads;
 use App\Modules\Catalog\Models\Attribute;
 use App\Modules\Categories\Database\Factories\CategoryFactory;
 use Illuminate\Database\Eloquent\Builder;
@@ -90,6 +91,6 @@ class Category extends Model
 
     public function imageUrl(): ?string
     {
-        return $this->image_path ? asset('storage/'.$this->image_path) : null;
+        return PublicUploads::url($this->image_path);
     }
 }

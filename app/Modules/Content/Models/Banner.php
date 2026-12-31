@@ -2,12 +2,12 @@
 
 namespace App\Modules\Content\Models;
 
+use App\Core\Media\PublicUploads;
 use App\Modules\Content\Database\Factories\BannerFactory;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Concerns\HasUlids;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
-use Illuminate\Support\Facades\Storage;
 
 class Banner extends Model
 {
@@ -69,7 +69,7 @@ class Banner extends Model
 
     public function imageUrl(): ?string
     {
-        return $this->image_path ? Storage::disk('public')->url($this->image_path) : null;
+        return PublicUploads::url($this->image_path);
     }
 
     public function isLive(): bool

@@ -2,6 +2,7 @@
 
 namespace App\Core\Themes;
 
+use App\Core\Media\PublicUploads;
 use App\Modules\Cart\Contracts\CartManagerContract;
 use App\Modules\Catalog\Contracts\StockAvailabilityContract;
 use App\Modules\Catalog\Contracts\StorefrontCatalogContract;
@@ -48,12 +49,12 @@ class StorefrontLayout
             'appearanceFonts' => StoreAppearance::fontAliases($appearance),
             'focusedLayout' => $focused,
             'appearancePreview' => $preview,
-            'storeLogoUrl' => $store?->logoPath ? asset('storage/'.$store->logoPath) : null,
+            'storeLogoUrl' => $store?->logoPath ? PublicUploads::url($store->logoPath) : null,
             'defaultLogos' => [
                 'header' => $this->defaultLogos($appearance, 'header_background'),
                 'footer' => $this->defaultLogos($appearance, 'footer_background'),
             ],
-            'storeFaviconUrl' => $store?->faviconPath ? asset('storage/'.$store->faviconPath) : asset(config('mgv.store.default_favicon')),
+            'storeFaviconUrl' => $store?->faviconPath ? PublicUploads::url($store->faviconPath) : asset(config('mgv.store.default_favicon')),
             'storeAddress' => $store ? $this->address($store) : [],
             'storePhoneHref' => filled($store?->contactPhone) ? 'tel:'.preg_replace('/[^\d+]/', '', $store->contactPhone) : null,
             'socialLinks' => $this->socialLinks($store?->social ?? []),

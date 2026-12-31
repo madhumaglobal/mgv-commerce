@@ -21,6 +21,7 @@ class SharedHostingBootstrap
         'storage/app',
         'storage/app/mgv',
         'storage/app/public',
+        'public/uploads',
         'storage/framework',
         'storage/framework/cache',
         'storage/framework/cache/data',

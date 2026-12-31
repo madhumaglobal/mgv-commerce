@@ -538,6 +538,7 @@ return [
             'storage/framework',
             'storage/logs',
             'bootstrap/cache',
+            'public/uploads',
         ],
     ],
 

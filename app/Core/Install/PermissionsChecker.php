@@ -18,6 +18,7 @@ class PermissionsChecker
             'storage/framework',
             'storage/logs',
             'bootstrap/cache',
+            'public/uploads',
         ]);
 
         $checks = [];

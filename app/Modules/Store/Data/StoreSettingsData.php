@@ -2,6 +2,7 @@
 
 namespace App\Modules\Store\Data;
 
+use App\Core\Media\PublicUploads;
 use App\Core\Themes\StoreAppearance;
 use App\Modules\Store\Enums\StoreType;
 use App\Modules\Store\Models\Store;
@@ -168,8 +169,8 @@ final class StoreSettingsData
             'description' => $this->description,
             'logo_path' => $this->logoPath,
             'favicon_path' => $this->faviconPath,
-            'logo_url' => $this->logoPath ? asset('storage/'.$this->logoPath) : null,
-            'favicon_url' => $this->faviconPath ? asset('storage/'.$this->faviconPath) : null,
+            'logo_url' => PublicUploads::url($this->logoPath),
+            'favicon_url' => PublicUploads::url($this->faviconPath),
             'contact_email' => $this->contactEmail,
             'contact_phone' => $this->contactPhone,
             'address_line1' => $this->addressLine1,

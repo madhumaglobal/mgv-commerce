@@ -2,6 +2,7 @@
 
 namespace App\Providers;
 
+use App\Core\Media\PublicUploads;
 use App\Core\Themes\StoreAppearance;
 use App\Modules\Store\Contracts\StoreSettingsContract;
 use App\Services\MgOne\InstallationReport;
@@ -23,6 +24,8 @@ class AppServiceProvider extends ServiceProvider
     {
         Paginator::useTailwind();
 
+        PublicUploads::ensure(! $this->app->runningUnitTests());
+
         View::composer('errors.layout', function ($view): void {
             $store = null;
 
@@ -36,14 +39,14 @@ class AppServiceProvider extends ServiceProvider
 
             $appearance = ($store?->appearance ?? []) ?: StoreAppearance::defaults();
 
-            $logo = $store?->logoPath ? asset('storage/'.$store->logoPath) : null;
+            $logo = $store?->logoPath ? PublicUploads::url($store->logoPath) : null;
 
             $view->with([
                 'errorStore' => $store?->name ?? config('mgv.store.name', config('app.name')),
                 'errorLogo' => $logo ?? StoreAppearance::defaultLogoUrl($appearance['colors']['light']['background']),
                 'errorDarkLogo' => $logo ?? StoreAppearance::defaultLogoUrl($appearance['colors']['dark']['background']),
                 'errorShowStoreName' => $appearance['show_store_name'],
-                'errorFavicon' => $store?->faviconPath ? asset('storage/'.$store->faviconPath) : asset(config('mgv.store.default_favicon')),
+                'errorFavicon' => $store?->faviconPath ? PublicUploads::url($store->faviconPath) : asset(config('mgv.store.default_favicon')),
                 'errorMode' => $store ? $appearance['color_mode'] : 'device',
                 'errorCss' => StoreAppearance::css($appearance),
             ]);

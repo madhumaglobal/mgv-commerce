@@ -41,6 +41,7 @@ class SharedHostingBootstrapTest extends TestCase
         $this->assertMatchesRegularExpression('/^APP_KEY=base64:[A-Za-z0-9+\/=]+$/m', (string) file_get_contents($this->root.'/.env'));
         $this->assertDirectoryExists($this->root.'/storage/logs');
         $this->assertDirectoryExists($this->root.'/bootstrap/cache');
+        $this->assertDirectoryExists($this->root.'/public/uploads');
     }
 
     public function test_prepare_keeps_an_existing_application_key(): void

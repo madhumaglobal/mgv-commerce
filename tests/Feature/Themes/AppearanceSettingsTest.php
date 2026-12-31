@@ -44,8 +44,8 @@ class AppearanceSettingsTest extends TestCase
 
         foreach (['/', '/no-such-page'] as $path) {
             $this->get($path)
-                ->assertSee(asset('storage/store/logo.png'), false)
-                ->assertSee(asset('storage/store/favicon.png'), false)
+                ->assertSee(asset('uploads/store/logo.png'), false)
+                ->assertSee(asset('uploads/store/favicon.png'), false)
                 ->assertDontSee('brand/madhuma-global-logo', false)
                 ->assertDontSee(asset('favicon.ico'), false);
         }

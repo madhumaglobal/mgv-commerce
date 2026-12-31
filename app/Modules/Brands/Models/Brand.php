@@ -2,6 +2,7 @@
 
 namespace App\Modules\Brands\Models;
 
+use App\Core\Media\PublicUploads;
 use App\Modules\Brands\Database\Factories\BrandFactory;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Concerns\HasUlids;
@@ -50,6 +51,6 @@ class Brand extends Model
 
     public function imageUrl(): ?string
     {
-        return $this->image_path ? asset('storage/'.$this->image_path) : null;
+        return PublicUploads::url($this->image_path);
     }
 }
