@@ -8,7 +8,7 @@
   "description": "Example MGV Commerce utility extension demonstrating manifest, migrations, config, and activation lifecycle.",
   "provider": "Mgv\\HelloUtility\\HelloUtilityServiceProvider",
   "requires": {
-    "mgv": "^0.4",
+    "mgv": "^0.5",
     "php": "^8.3",
     "modules": ["store"],
     "extensions": []

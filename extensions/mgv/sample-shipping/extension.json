@@ -8,7 +8,7 @@
   "description": "Example shipping extension that registers a stub carrier provider for fulfillment.",
   "provider": "Mgv\\SampleShipping\\SampleShippingServiceProvider",
   "requires": {
-    "mgv": "^0.4",
+    "mgv": "^0.5",
     "php": "^8.3",
     "modules": ["shipping", "store"],
     "extensions": []

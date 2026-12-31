@@ -6,7 +6,7 @@
 @section('content')
     <x-admin.page-header
         title="Store settings"
-        description="Configure the single active store for MGV Commerce v0.4.0. Architecture remains multi-store ready."
+        description="Configure the single active store for MGV Commerce v0.5.0. Architecture remains multi-store ready."
     />
 
     <div class="grid gap-6 lg:grid-cols-[240px_minmax(0,1fr)]">

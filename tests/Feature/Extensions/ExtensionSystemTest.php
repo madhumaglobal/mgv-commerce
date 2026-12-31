@@ -85,7 +85,7 @@ class ExtensionSystemTest extends TestCase
             'version' => '1.0.0',
             'type' => 'utility',
             'provider' => 'Mgv\\HelloUtility\\HelloUtilityServiceProvider',
-            'requires' => ['mgv' => '^0.4', 'php' => '^8.3'],
+            'requires' => ['mgv' => '^0.5', 'php' => '^8.3'],
         ], JSON_PRETTY_PRINT));
 
         try {
