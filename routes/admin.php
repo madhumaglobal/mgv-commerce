@@ -2,6 +2,7 @@
 
 use App\Core\Admin\Http\Controllers\AppearanceController;
 use App\Core\Admin\Http\Controllers\ExtensionController;
+use App\Core\Admin\Http\Controllers\StorefrontMenuController;
 use App\Core\Admin\Http\Controllers\ThemeController;
 use App\Core\Auth\Http\Controllers\Admin\AuthenticatedSessionController;
 use App\Core\Auth\Http\Controllers\Admin\DashboardController;
@@ -150,6 +151,13 @@ Route::middleware('web')->prefix('admin')->name('admin.')->group(function () {
                 Route::put('/', [AppearanceController::class, 'update'])->name('.update');
                 Route::delete('/', [AppearanceController::class, 'reset'])->name('.reset');
                 Route::post('preview', [AppearanceController::class, 'preview'])->name('.preview');
+            });
+        Route::prefix('themes/menu')
+            ->middleware(EnsurePermission::class.':themes.manage')
+            ->name('themes.menu')
+            ->group(function () {
+                Route::get('/', [StorefrontMenuController::class, 'edit'])->name('');
+                Route::put('/', [StorefrontMenuController::class, 'update'])->name('.update');
             });
         Route::post('themes/{theme}/activate', [ThemeController::class, 'activate'])
             ->middleware(EnsurePermission::class.':themes.manage')

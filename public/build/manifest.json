@@ -292,7 +292,7 @@
     "src": "_source-serif-4-700-normal-CGGdTIBe.woff2"
   },
   "resources/css/admin.css": {
-    "file": "assets/admin-BeG-4e0S.css",
+    "file": "assets/admin-BiTuOvsM.css",
     "name": "admin",
     "names": [
       "admin.css"
@@ -301,7 +301,7 @@
     "isEntry": true
   },
   "resources/css/app.css": {
-    "file": "assets/app-utyc48JY.css",
+    "file": "assets/app-DEJBtz0a.css",
     "name": "app",
     "names": [
       "app.css"
@@ -310,7 +310,7 @@
     "isEntry": true
   },
   "resources/js/admin.js": {
-    "file": "assets/admin-DbZgjJ-9.js",
+    "file": "assets/admin-Cbdij8h3.js",
     "name": "admin",
     "src": "resources/js/admin.js",
     "isEntry": true
@@ -322,7 +322,7 @@
     "isEntry": true
   },
   "themes/default/assets/css/storefront.css": {
-    "file": "assets/storefront-CL64RwUv.css",
+    "file": "assets/storefront-DV5unxt2.css",
     "name": "storefront",
     "names": [
       "storefront.css"
@@ -337,7 +337,7 @@
     "isEntry": true
   },
   "themes/starter/assets/css/storefront.css": {
-    "file": "assets/storefront-D2wMPfDm.css",
+    "file": "assets/storefront-DCKljPAE.css",
     "name": "storefront",
     "names": [
       "storefront.css"

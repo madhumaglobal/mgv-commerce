@@ -31,13 +31,22 @@ class StorefrontLayout
         $focused = str_starts_with($view, 'pages.checkout');
         $preview = (bool) ($data['appearancePreview'] ?? false);
 
-        $showCategories = ! $focused && $appearance['categories_dropdown'] && in_array('categories', $appearance['nav_links'], true);
-        $showFooterPages = ! $focused && $appearance['footer_pages'] !== [] && in_array('pages', $appearance['footer_columns'], true);
-        $showPolicyLinks = $view === 'pages.products.show';
-
-        $pages = $store && ($showFooterPages || $showPolicyLinks)
+        $pages = $store
             ? app(StorefrontContentContract::class)->footerPages()
             : collect();
+        $menus = StorefrontMenu::normalize($store?->storefrontMenus, $appearance);
+        $resolvedMenus = StorefrontMenu::resolve($menus, $appearance, ! $focused && (bool) $appearance['categories_dropdown']);
+        $headerLinks = $focused ? [] : $resolvedMenus['header'];
+        $showCategories = ! $focused && collect($headerLinks)->contains(fn (array $item): bool => $item['dropdown']);
+        $showFooterShop = ! $focused && in_array('shop', $appearance['footer_columns'], true);
+        $showFooterPages = ! $focused && in_array('pages', $appearance['footer_columns'], true);
+        $showPolicyLinks = $view === 'pages.products.show';
+
+        $footerInfoLinks = $showFooterPages ? $resolvedMenus['footer_pages'] : [];
+        $footerPageSlugs = collect($footerInfoLinks)
+            ->filter(fn (array $item): bool => $item['type'] === 'page')
+            ->pluck('target')
+            ->all();
 
         $cartCount = $store?->sellsOnline() && ! $focused
             ? app(CartManagerContract::class)->itemCount(request())
@@ -58,13 +67,17 @@ class StorefrontLayout
             'storeAddress' => $store ? $this->address($store) : [],
             'storePhoneHref' => filled($store?->contactPhone) ? 'tel:'.preg_replace('/[^\d+]/', '', $store->contactPhone) : null,
             'socialLinks' => $this->socialLinks($store?->social ?? []),
-            'headerLinks' => array_intersect_key(StoreAppearance::NAV_LINKS, array_flip($appearance['nav_links'])),
+            'headerLinks' => $headerLinks,
             'headerCategories' => $store && $showCategories
                 ? app(StorefrontCatalogContract::class)->rootCategories()
                 : collect(),
             'cartCount' => $cartCount,
+            'footerShopLinks' => $showFooterShop ? $resolvedMenus['footer_shop'] : [],
+            'footerInfoLinks' => $footerInfoLinks,
             'footerPages' => $showFooterPages
-                ? $pages->filter(fn (ContentPage $page): bool => in_array($page->slug, $appearance['footer_pages'], true))->values()
+                ? $pages->filter(fn (ContentPage $page): bool => in_array($page->slug, $footerPageSlugs, true))
+                    ->sortBy(fn (ContentPage $page): int => (int) array_search($page->slug, $footerPageSlugs, true))
+                    ->values()
                 : collect(),
             'policyPages' => $showPolicyLinks
                 ? $pages->whereIn('slug', ['shipping', 'returns'])->keyBy('slug')

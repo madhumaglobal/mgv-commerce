@@ -44,6 +44,7 @@ class Store extends Model
         'online_pricing',
         'admin_menu',
         'appearance_settings',
+        'storefront_menus',
     ];
 
     protected function casts(): array
@@ -62,6 +63,7 @@ class Store extends Model
             'online_pricing' => 'boolean',
             'admin_menu' => 'array',
             'appearance_settings' => 'array',
+            'storefront_menus' => 'array',
         ];
     }
 

@@ -11,6 +11,7 @@
         @can('themes.manage')
             <x-slot:actions>
                 <x-admin.button :href="route('admin.themes.appearance')">Appearance</x-admin.button>
+                <x-admin.button :href="route('admin.themes.menu')" variant="secondary">Website menu</x-admin.button>
             </x-slot:actions>
         @endcan
     </x-admin.page-header>

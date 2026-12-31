@@ -15,7 +15,7 @@ class StoreSettingsService implements StoreSettingsContract
     /**
      * Bump the version whenever StoreSettingsData gains or loses properties.
      */
-    public const CACHE_KEY = 'mgv.store.settings.active.v5';
+    public const CACHE_KEY = 'mgv.store.settings.active.v6';
 
     public const CACHE_TTL_SECONDS = 3600;
 

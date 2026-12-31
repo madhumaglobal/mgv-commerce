@@ -113,11 +113,11 @@
                     </div>
                     <fieldset>
                         <legend class="mb-2 text-sm font-semibold text-mgv-ink">Navigation links</legend>
-                        <div class="grid grid-cols-2 gap-2">
-                            @foreach ($design::NAV_LINKS as $key => $label)
-                                <label class="flex items-center gap-2 text-sm"><input type="checkbox" name="nav_links[]" value="{{ $key }}" @checked(in_array($key, $appearance['nav_links'], true))> {{ $label }}</label>
-                            @endforeach
-                        </div>
+                        <p class="mb-3 text-sm text-mgv-muted">Add, rename, and reorder public header links on the website menu.</p>
+                        @foreach ($appearance['nav_links'] as $key)
+                            <input type="hidden" name="nav_links[]" value="{{ $key }}">
+                        @endforeach
+                        <a href="{{ route('admin.themes.menu', ['location' => 'header']) }}" class="text-sm font-semibold text-mgv-accent hover:underline">Edit website menu</a>
                     </fieldset>
                     <div>
                         <h2 class="mb-2 text-sm font-semibold text-mgv-ink">Announcement bar</h2>
@@ -151,11 +151,11 @@
                     </div>
                     <fieldset>
                         <legend class="mb-2 text-sm font-semibold text-mgv-ink">Linked pages</legend>
-                        <div class="grid gap-2 sm:grid-cols-2">
-                            @foreach ($pages as $page)
-                                <label class="flex items-center gap-2 text-sm"><input type="checkbox" name="footer_pages[]" value="{{ $page->slug }}" @checked(in_array($page->slug, $appearance['footer_pages'], true))> {{ $page->title }}</label>
-                            @endforeach
-                        </div>
+                        <p class="mb-3 text-sm text-mgv-muted">Choose which pages and extra links appear in the footer menus.</p>
+                        @foreach ($appearance['footer_pages'] as $slug)
+                            <input type="hidden" name="footer_pages[]" value="{{ $slug }}">
+                        @endforeach
+                        <a href="{{ route('admin.themes.menu', ['location' => 'footer_pages']) }}" class="text-sm font-semibold text-mgv-accent hover:underline">Edit footer menus</a>
                     </fieldset>
                 </div>
 

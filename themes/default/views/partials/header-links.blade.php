@@ -1,9 +1,9 @@
 <ul class="flex items-center gap-1 text-sm font-medium">
-    @foreach ($headerLinks as $key => $label)
-        @if ($key === 'categories' && $headerCategories->isNotEmpty())
+    @foreach ($headerLinks as $item)
+        @if ($item['dropdown'] && $headerCategories->isNotEmpty())
             <li class="group relative" data-dropdown>
                 <div class="flex items-center">
-                    <a href="{{ route($linkRoutes[$key]) }}" @class(['rounded-sf py-2 pl-3 pr-1 transition hover:text-sf-accent', 'text-sf-accent' => request()->routeIs('storefront.categories.*')])>{{ $label }}</a>
+                    <a href="{{ $item['url'] }}" @class(['rounded-sf py-2 pl-3 pr-1 transition hover:text-sf-accent', 'text-sf-accent' => $item['current']]) @if ($item['new_tab']) target="_blank" rel="noopener noreferrer" @endif>{{ $item['label'] }}</a>
                     <button type="button" class="cursor-pointer rounded-sf p-1.5 hover:text-sf-accent" data-dropdown-toggle aria-expanded="false" aria-controls="category-menu" aria-label="Show categories">
                         @include('theme::partials.icon', ['icon' => 'down', 'size' => 'size-3.5'])
                     </button>
@@ -27,7 +27,7 @@
             </li>
         @else
             <li>
-                <a href="{{ route($linkRoutes[$key]) }}" @class(['rounded-sf px-3 py-2 transition hover:text-sf-accent', 'text-sf-accent' => request()->routeIs(str_replace('.index', '.*', $linkRoutes[$key]))]) @if (request()->routeIs($linkRoutes[$key])) aria-current="page" @endif>{{ $label }}</a>
+                <a href="{{ $item['url'] }}" @class(['rounded-sf px-3 py-2 transition hover:text-sf-accent', 'text-sf-accent' => $item['current']]) @if ($item['current']) aria-current="page" @endif @if ($item['new_tab']) target="_blank" rel="noopener noreferrer" @endif>{{ $item['label'] }}</a>
             </li>
         @endif
     @endforeach

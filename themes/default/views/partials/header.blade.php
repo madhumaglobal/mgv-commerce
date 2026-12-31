@@ -1,12 +1,6 @@
 @php
     $layout = $appearance['header_layout'];
     $search = $appearance['search_style'];
-    $linkRoutes = [
-        'products' => 'storefront.products.index',
-        'categories' => 'storefront.categories.index',
-        'brands' => 'storefront.brands.index',
-        'contact' => 'storefront.contact',
-    ];
     $accountUrl = ($customerLogin ?? true) ? (auth('customer')->check() ? route('customer.dashboard') : route('customer.login')) : null;
 @endphp
 
@@ -125,9 +119,9 @@
             </button>
         </div>
         <nav class="flex-1 overflow-y-auto p-3" aria-label="Mobile">
-            @foreach ($headerLinks as $key => $label)
-                <a href="{{ route($linkRoutes[$key]) }}" @class(['flex items-center justify-between rounded-sf px-3 py-3 font-medium', 'bg-sf-accent-soft text-sf-accent' => request()->routeIs($linkRoutes[$key]), 'hover:bg-sf-subtle' => ! request()->routeIs($linkRoutes[$key])])>
-                    {{ $label }}
+            @foreach ($headerLinks as $item)
+                <a href="{{ $item['url'] }}" @class(['flex items-center justify-between rounded-sf px-3 py-3 font-medium', 'bg-sf-accent-soft text-sf-accent' => $item['current'], 'hover:bg-sf-subtle' => ! $item['current']]) @if ($item['new_tab']) target="_blank" rel="noopener noreferrer" @endif>
+                    {{ $item['label'] }}
                     @include('theme::partials.icon', ['icon' => 'right', 'size' => 'size-4 opacity-50'])
                 </a>
             @endforeach

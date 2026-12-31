@@ -21,6 +21,7 @@ final class StoreSettingsData
      * @param  array<string, mixed>  $maintenance
      * @param  array{hidden: list<string>, order: list<string>}|null  $adminMenu  Null uses the store type's default menu
      * @param  array<string, mixed>  $appearance
+     * @param  array<string, list<array{id: string, type: string, target: string, label: string, visible: bool, new_tab: bool}>>|null  $storefrontMenus
      */
     public function __construct(
         public readonly string $id,
@@ -56,6 +57,7 @@ final class StoreSettingsData
         public readonly bool $onlinePricing = true,
         public readonly ?array $adminMenu = null,
         public readonly array $appearance = [],
+        public readonly ?array $storefrontMenus = null,
     ) {}
 
     public function type(): StoreType
@@ -151,6 +153,7 @@ final class StoreSettingsData
             onlinePricing: $store->online_pricing ?? true,
             adminMenu: $store->admin_menu,
             appearance: StoreAppearance::normalize($store->appearance_settings),
+            storefrontMenus: $store->storefront_menus,
         );
     }
 
@@ -197,6 +200,7 @@ final class StoreSettingsData
             'online_pricing' => $this->onlinePricing,
             'admin_menu' => $this->adminMenu,
             'appearance' => $this->appearance,
+            'storefront_menus' => $this->storefrontMenus,
         ];
     }
 }

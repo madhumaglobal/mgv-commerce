@@ -50,13 +50,12 @@
             <input type="search" name="q" value="{{ request('q') }}" placeholder="Search products" class="sf-input">
         </form>
         <nav class="hidden items-center gap-5 text-sm font-medium lg:flex">
-            <a href="{{ route('storefront.products.index') }}" class="hover:text-sf-accent">Products</a>
-            <a href="{{ route('storefront.categories.index') }}" class="hover:text-sf-accent">Categories</a>
-            <a href="{{ route('storefront.brands.index') }}" class="hover:text-sf-accent">Brands</a>
+            @foreach ($headerLinks ?? [] as $item)
+                <a href="{{ $item['url'] }}" class="hover:text-sf-accent" @if ($item['new_tab']) target="_blank" rel="noopener noreferrer" @endif>{{ $item['label'] }}</a>
+            @endforeach
             @if ($onlineOrdering ?? true)
                 <a href="{{ route('storefront.cart') }}" class="hover:text-sf-accent">Cart</a>
             @endif
-            <a href="{{ route('storefront.contact') }}" class="hover:text-sf-accent">Contact</a>
             @if ($customerLogin ?? true)
                 @auth('customer')
                     <a href="{{ route('customer.dashboard') }}" class="sf-btn-secondary py-2">Account</a>
@@ -72,13 +71,12 @@
             <input type="search" name="q" value="{{ request('q') }}" placeholder="Search products" class="sf-input">
         </form>
         <div class="flex flex-col gap-3 text-sm font-medium">
-            <a href="{{ route('storefront.products.index') }}">Products</a>
-            <a href="{{ route('storefront.categories.index') }}">Categories</a>
-            <a href="{{ route('storefront.brands.index') }}">Brands</a>
+            @foreach ($headerLinks ?? [] as $item)
+                <a href="{{ $item['url'] }}" @if ($item['new_tab']) target="_blank" rel="noopener noreferrer" @endif>{{ $item['label'] }}</a>
+            @endforeach
             @if ($onlineOrdering ?? true)
                 <a href="{{ route('storefront.cart') }}">Cart</a>
             @endif
-            <a href="{{ route('storefront.contact') }}">Contact</a>
             @if ($customerLogin ?? true)
                 <a href="{{ auth('customer')->check() ? route('customer.dashboard') : route('customer.login') }}">Account</a>
             @endif
@@ -117,15 +115,12 @@
         <div class="text-sm">
             <div class="font-semibold">Shop</div>
             <div class="mt-2 flex flex-col gap-2 text-sf-muted">
-                <a href="{{ route('storefront.products.index') }}">All products</a>
-                <a href="{{ route('storefront.categories.index') }}">Categories</a>
-                <a href="{{ route('storefront.brands.index') }}">Brands</a>
-                <a href="{{ route('storefront.contact') }}">Contact</a>
-                <a href="{{ route('storefront.pages.show', 'about') }}">About</a>
-                <a href="{{ route('storefront.pages.show', 'privacy') }}">Privacy</a>
-                <a href="{{ route('storefront.pages.show', 'terms') }}">Terms</a>
-                <a href="{{ route('storefront.pages.show', 'shipping') }}">Shipping</a>
-                <a href="{{ route('storefront.pages.show', 'returns') }}">Returns</a>
+                @foreach ($footerShopLinks ?? [] as $item)
+                    <a href="{{ $item['url'] }}" @if ($item['new_tab']) target="_blank" rel="noopener noreferrer" @endif>{{ $item['label'] }}</a>
+                @endforeach
+                @foreach ($footerInfoLinks ?? [] as $item)
+                    <a href="{{ $item['url'] }}" @if ($item['new_tab']) target="_blank" rel="noopener noreferrer" @endif>{{ $item['label'] }}</a>
+                @endforeach
             </div>
         </div>
         <div class="text-sm text-sf-muted">

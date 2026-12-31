@@ -6,6 +6,8 @@
     $footerContact = isset($columns['contact']) && $appearance['footer_show_contact'] && (filled($store?->contactEmail) || filled($store?->contactPhone) || $storeAddress !== []);
     $footerHeading = 'mb-3 text-sm font-semibold';
     $footerLink = 'opacity-75 transition hover:opacity-100 hover:underline underline-offset-4';
+    $footerShopLinks = $footerShopLinks ?? [];
+    $footerInfoLinks = $footerInfoLinks ?? [];
 @endphp
 
 <footer class="mt-auto border-t border-sf-footer-ink/10 bg-sf-footer text-sf-footer-ink" data-footer-layout="{{ $appearance['footer_layout'] }}">
@@ -20,16 +22,13 @@
                 </div>
             @endif
             <nav class="flex flex-wrap gap-x-5 gap-y-2 lg:flex-1" aria-label="Footer">
-                @if (isset($columns['shop']))
-                    <a class="{{ $footerLink }}" href="{{ route('storefront.products.index') }}">All products</a>
-                    <a class="{{ $footerLink }}" href="{{ route('storefront.categories.index') }}">Categories</a>
-                    <a class="{{ $footerLink }}" href="{{ route('storefront.brands.index') }}">Brands</a>
-                @endif
-                @foreach ($footerPages as $footerPage)
-                    <a class="{{ $footerLink }}" href="{{ route('storefront.pages.show', $footerPage->slug) }}">{{ $footerPage->title }}</a>
+                @foreach ($footerShopLinks as $item)
+                    <a class="{{ $footerLink }}" href="{{ $item['url'] }}" @if ($item['new_tab']) target="_blank" rel="noopener noreferrer" @endif>{{ $item['label'] }}</a>
+                @endforeach
+                @foreach ($footerInfoLinks as $item)
+                    <a class="{{ $footerLink }}" href="{{ $item['url'] }}" @if ($item['new_tab']) target="_blank" rel="noopener noreferrer" @endif>{{ $item['label'] }}</a>
                 @endforeach
                 @if (isset($columns['contact']))
-                    <a class="{{ $footerLink }}" href="{{ route('storefront.contact') }}">Contact</a>
                     @if ($footerContact)
                         <span class="mt-1 flex basis-full flex-wrap gap-x-5 gap-y-1 text-xs">
                             @if (filled($store?->contactEmail))
@@ -67,24 +66,23 @@
                 </div>
             @endif
 
-            @if (isset($columns['shop']))
+            @if (isset($columns['shop']) && $footerShopLinks !== [])
                 <div class="min-w-36 flex-1 text-sm">
                     <h2 class="{{ $footerHeading }}">Shop</h2>
                     <ul class="flex flex-col gap-2.5">
-                        <li><a class="{{ $footerLink }}" href="{{ route('storefront.products.index') }}">All products</a></li>
-                        <li><a class="{{ $footerLink }}" href="{{ route('storefront.categories.index') }}">Categories</a></li>
-                        <li><a class="{{ $footerLink }}" href="{{ route('storefront.brands.index') }}">Brands</a></li>
-                        <li><a class="{{ $footerLink }}" href="{{ route('storefront.contact') }}">Contact</a></li>
+                        @foreach ($footerShopLinks as $item)
+                            <li><a class="{{ $footerLink }}" href="{{ $item['url'] }}" @if ($item['new_tab']) target="_blank" rel="noopener noreferrer" @endif>{{ $item['label'] }}</a></li>
+                        @endforeach
                     </ul>
                 </div>
             @endif
 
-            @if ($footerPages->isNotEmpty())
+            @if ($footerInfoLinks !== [])
                 <div class="min-w-36 flex-1 text-sm">
                     <h2 class="{{ $footerHeading }}">Information</h2>
                     <ul class="flex flex-col gap-2.5">
-                        @foreach ($footerPages as $footerPage)
-                            <li><a class="{{ $footerLink }}" href="{{ route('storefront.pages.show', $footerPage->slug) }}">{{ $footerPage->title }}</a></li>
+                        @foreach ($footerInfoLinks as $item)
+                            <li><a class="{{ $footerLink }}" href="{{ $item['url'] }}" @if ($item['new_tab']) target="_blank" rel="noopener noreferrer" @endif>{{ $item['label'] }}</a></li>
                         @endforeach
                     </ul>
                 </div>

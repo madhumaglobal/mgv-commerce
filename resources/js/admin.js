@@ -1,4 +1,5 @@
 import { initAppearance } from './appearance';
+import { initStorefrontMenu } from './storefront-menu';
 import { initCounterCustomer } from './counter-customer';
 import { initLineItems } from './line-items';
 import { initPurchaseSupplier } from './purchase-supplier';
@@ -11,6 +12,7 @@ document.addEventListener('DOMContentLoaded', () => {
     initPurchaseSupplier();
     initSoldByPricing();
     initAppearance();
+    initStorefrontMenu();
 
     document.querySelectorAll('select[data-fills]').forEach((select) => {
         select.addEventListener('change', () => {

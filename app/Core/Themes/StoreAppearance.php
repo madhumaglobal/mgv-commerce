@@ -407,7 +407,7 @@ final class StoreAppearance
         return preg_match('/^#[0-9A-Fa-f]{6}$/', $value) === 1;
     }
 
-    private static function isSafeLink(string $link): bool
+    public static function isSafeLink(string $link): bool
     {
         if ($link === '') {
             return true;
