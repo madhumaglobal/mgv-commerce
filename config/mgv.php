@@ -527,6 +527,7 @@ return [
             'session',
             'tokenizer',
             'xml',
+            'zip',
         ],
         'database_extensions' => [
             'pdo_mysql',
@@ -550,6 +551,20 @@ return [
 
     'upgrade' => [
         'log_path' => storage_path('logs/mgv-upgrade.log'),
+    ],
+
+    /*
+    |--------------------------------------------------------------------------
+    | In-app updates
+    |--------------------------------------------------------------------------
+    |
+    | One-click updates download the published release archive from this
+    | repository. The product page notice still comes from Madhuma Global.
+    |
+    */
+
+    'update' => [
+        'repository' => 'madhumaglobal/mgv-commerce',
     ],
 
 ];

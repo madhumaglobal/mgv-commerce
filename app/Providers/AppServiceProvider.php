@@ -4,6 +4,7 @@ namespace App\Providers;
 
 use App\Core\Media\PublicUploads;
 use App\Core\Themes\StoreAppearance;
+use App\Core\Upgrade\ReleaseUpdater;
 use App\Modules\Store\Contracts\StoreSettingsContract;
 use App\Services\MgOne\InstallationReport;
 use App\Services\MgOne\UpdateCheck;
@@ -18,6 +19,7 @@ class AppServiceProvider extends ServiceProvider
     {
         $this->app->scoped(UpdateCheck::class);
         $this->app->scoped(InstallationReport::class);
+        $this->app->scoped(ReleaseUpdater::class);
     }
 
     public function boot(): void

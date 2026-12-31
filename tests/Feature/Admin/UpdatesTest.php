@@ -84,8 +84,8 @@ class UpdatesTest extends TestCase
             ->assertOk()
             ->assertSee('0.6.0')
             ->assertSee('Adds shipping labels.')
-            ->assertSee('https://madhumaglobal.com/products/mgv-commerce', false)
-            ->assertSee('Open product page');
+            ->assertSee('Update now')
+            ->assertSee('is ready to install');
 
         $this->actingAs($admin, 'web')
             ->get(route('admin.dashboard'))

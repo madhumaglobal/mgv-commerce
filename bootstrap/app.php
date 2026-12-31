@@ -4,6 +4,7 @@ use App\Core\Auth\Http\Middleware\EnsureAdminAccess;
 use App\Core\Auth\Http\Middleware\EnsurePermission;
 use App\Core\Auth\Http\Middleware\EnsureUserIsActive;
 use App\Core\Install\Http\Middleware\RedirectIfNotInstalled;
+use App\Http\Middleware\RecoverInterruptedUpdate;
 use App\Modules\Customers\Http\Middleware\EnforceCustomerLoginSetting;
 use App\Modules\Store\Http\Middleware\RedirectIfStoreMaintenance;
 use Illuminate\Contracts\Auth\Middleware\AuthenticatesRequests;
@@ -35,6 +36,7 @@ return Application::configure(basePath: dirname(__DIR__))
 
         $middleware->appendToGroup('web', [
             RedirectIfNotInstalled::class,
+            RecoverInterruptedUpdate::class,
             RedirectIfStoreMaintenance::class,
             EnforceCustomerLoginSetting::class,
         ]);

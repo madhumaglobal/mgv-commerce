@@ -68,6 +68,12 @@ class RequirementsChecker
                 'current' => extension_loaded('openssl') ? 'enabled' : 'missing',
                 'passed' => extension_loaded('openssl'),
             ],
+            [
+                'name' => 'Zip',
+                'required' => 'enabled',
+                'current' => extension_loaded('zip') ? 'enabled' : 'missing',
+                'passed' => extension_loaded('zip'),
+            ],
         ];
 
         return [

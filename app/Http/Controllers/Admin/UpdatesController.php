@@ -2,13 +2,16 @@
 
 namespace App\Http\Controllers\Admin;
 
+use App\Core\Upgrade\ReleaseUpdater;
 use App\Core\Version\ApplicationVersion;
+use App\Exceptions\UpdateException;
 use App\Http\Controllers\Controller;
 use App\Services\MgOne\InstallationReport;
 use App\Services\MgOne\UpdateCheck;
-use App\Services\MgOne\VendorOfferCatalog;
 use Illuminate\Http\RedirectResponse;
+use Illuminate\Support\Facades\Log;
 use Illuminate\View\View;
+use Throwable;
 
 class UpdatesController extends Controller
 {
@@ -16,7 +19,7 @@ class UpdatesController extends Controller
         private readonly UpdateCheck $updates,
         private readonly InstallationReport $installations,
         private readonly ApplicationVersion $version,
-        private readonly VendorOfferCatalog $offers,
+        private readonly ReleaseUpdater $updater,
     ) {}
 
     public function index(): View
@@ -27,7 +30,6 @@ class UpdatesController extends Controller
         return view('admin.updates.index', [
             'installedVersion' => $installedVersion,
             'availableUpdate' => $availableUpdate,
-            'productUrl' => $this->offers->vendor()['product_url'],
             'breadcrumbs' => [
                 ['label' => 'Updates'],
             ],
@@ -44,5 +46,37 @@ class UpdatesController extends Controller
         return redirect()
             ->route('admin.updates.index')
             ->with('status', 'Checked for a new release.');
+    }
+
+    public function install(): RedirectResponse
+    {
+        $update = $this->updates->available();
+
+        if ($update === null) {
+            return redirect()
+                ->route('admin.updates.index')
+                ->with('error', 'There is no update to install.');
+        }
+
+        try {
+            $this->updater->install($update['version']);
+        } catch (UpdateException $exception) {
+            return redirect()
+                ->route('admin.updates.index')
+                ->with('error', $exception->getMessage());
+        } catch (Throwable $exception) {
+            Log::error('Release install failed: '.$exception->getMessage());
+
+            return redirect()
+                ->route('admin.updates.index')
+                ->with('error', 'The update could not be installed. Nothing was changed.');
+        }
+
+        $this->updates->forget();
+        $this->installations->forget();
+
+        return redirect()
+            ->route('admin.updates.index')
+            ->with('status', 'MGV Commerce '.$update['version'].' is installed. A backup of the previous release was saved first.');
     }
 }

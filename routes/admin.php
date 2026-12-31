@@ -82,6 +82,7 @@ Route::middleware('web')->prefix('admin')->name('admin.')->group(function () {
 
         Route::get('updates', [UpdatesController::class, 'index'])->name('updates.index');
         Route::post('updates/check', [UpdatesController::class, 'check'])->name('updates.check');
+        Route::post('updates/install', [UpdatesController::class, 'install'])->name('updates.install');
 
         Route::get('services', [ServicesController::class, 'index'])->name('services.index');
         Route::get('license', [ProductLicenseController::class, 'index'])->name('license.index');

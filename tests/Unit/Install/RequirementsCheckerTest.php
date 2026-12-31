@@ -33,6 +33,7 @@ class RequirementsCheckerTest extends TestCase
 
         $this->assertTrue($names->contains('mbstring'));
         $this->assertTrue($names->contains('openssl'));
+        $this->assertTrue($names->contains('zip'));
     }
 
     public function test_permissions_checker_validates_storage_paths(): void

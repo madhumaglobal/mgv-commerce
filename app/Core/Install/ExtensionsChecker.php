@@ -25,6 +25,7 @@ class ExtensionsChecker
             'session',
             'tokenizer',
             'xml',
+            'zip',
         ]);
 
         /** @var list<string> $database */

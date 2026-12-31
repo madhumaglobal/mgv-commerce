@@ -151,6 +151,10 @@
                 <x-admin.alert type="success">{{ session('status') }}</x-admin.alert>
             @endif
 
+            @if (session('error'))
+                <x-admin.alert type="error">{{ session('error') }}</x-admin.alert>
+            @endif
+
             @if ($errors->any())
                 <x-admin.alert type="error">
                     <ul class="list-disc space-y-1 pl-4">
